@@ -3,9 +3,16 @@ import 'package:flutter/material.dart';
 import '../../../models/character_model.dart';
 
 class CharacterCard extends StatelessWidget {
-  const CharacterCard({super.key, required this.character});
+  const CharacterCard({
+    super.key,
+    required this.character,
+    this.isFavorite = false,
+    this.onFavoritePressed,
+  });
 
   final CharacterModel character;
+  final bool isFavorite;
+  final VoidCallback? onFavoritePressed;
 
   @override
   Widget build(BuildContext context) {
@@ -58,7 +65,12 @@ class CharacterCard extends StatelessWidget {
                 children: <Widget>[
                   AspectRatio(
                     aspectRatio: 1.08,
-                    child: _ArtSection(character: character, palette: palette),
+                    child: _ArtSection(
+                      character: character,
+                      palette: palette,
+                      isFavorite: isFavorite,
+                      onFavoritePressed: onFavoritePressed,
+                    ),
                   ),
                   _InfoSection(character: character, palette: palette),
                 ],
@@ -72,10 +84,17 @@ class CharacterCard extends StatelessWidget {
 }
 
 class _ArtSection extends StatelessWidget {
-  const _ArtSection({required this.character, required this.palette});
+  const _ArtSection({
+    required this.character,
+    required this.palette,
+    required this.isFavorite,
+    required this.onFavoritePressed,
+  });
 
   final CharacterModel character;
   final _CardPalette palette;
+  final bool isFavorite;
+  final VoidCallback? onFavoritePressed;
 
   @override
   Widget build(BuildContext context) {
@@ -146,6 +165,27 @@ class _ArtSection extends StatelessWidget {
                 ),
               ),
             ),
+            if (onFavoritePressed != null)
+              Positioned(
+                right: 8,
+                top: 8,
+                child: Material(
+                  color: Colors.black.withValues(alpha: 0.28),
+                  shape: const CircleBorder(),
+                  child: InkWell(
+                    onTap: onFavoritePressed,
+                    customBorder: const CircleBorder(),
+                    child: Padding(
+                      padding: const EdgeInsets.all(6),
+                      child: Icon(
+                        isFavorite ? Icons.star : Icons.star_border,
+                        size: 16,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
           ],
         ),
       ),
