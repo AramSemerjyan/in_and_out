@@ -3,64 +3,128 @@ import 'package:flutter/material.dart';
 import '../../../models/character_model.dart';
 
 class CharacterCard extends StatelessWidget {
-  const CharacterCard({super.key, required this.character});
-
   final CharacterModel character;
+
+  const CharacterCard({super.key, required this.character});
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    final palette = _CardPalette.fromStatus(
-      status: character.status,
-      scheme: scheme,
-      brightness: theme.brightness,
-    );
+    final palette = _CardPalette.fromCharacter(character);
 
     return Center(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 420),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
-            gradient: LinearGradient(
-              colors: <Color>[palette.frameStart, palette.frameEnd],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
+        constraints: const BoxConstraints(maxWidth: 320),
+        child: AspectRatio(
+          aspectRatio: 0.69,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(18),
+              gradient: LinearGradient(
+                colors: <Color>[palette.frameStart, palette.frameEnd],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              border: Border.all(color: palette.frameBorder, width: 2),
+              boxShadow: <BoxShadow>[
+                BoxShadow(
+                  color: palette.shadow.withValues(alpha: 0.34),
+                  blurRadius: 24,
+                  spreadRadius: -7,
+                  offset: const Offset(0, 14),
+                ),
+              ],
             ),
-            border: Border.all(color: palette.frameBorder, width: 2.1),
-            boxShadow: <BoxShadow>[
-              BoxShadow(
-                color: palette.glow.withValues(
-                  alpha: theme.brightness == Brightness.dark ? 0.28 : 0.16,
-                ),
-                blurRadius: 26,
-                spreadRadius: -8,
-                offset: const Offset(0, 14),
-              ),
-            ],
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(9),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(18),
-                color: Color.alphaBlend(
-                  palette.panel.withValues(alpha: 0.86),
-                  scheme.surface,
-                ),
-                border: Border.all(
-                  color: palette.frameBorder.withValues(alpha: 0.75),
-                ),
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: Stack(
                 children: <Widget>[
-                  AspectRatio(
-                    aspectRatio: 1.08,
-                    child: _ArtSection(character: character, palette: palette),
+                  Positioned.fill(
+                    child: CustomPaint(
+                      painter: _StripePainter(color: palette.stripeTint),
+                    ),
                   ),
-                  _InfoSection(character: character, palette: palette),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          _teamLabel(character),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w900,
+                            fontStyle: FontStyle.italic,
+                            letterSpacing: 0.55,
+                            fontSize: 15,
+                          ),
+                        ),
+                        const SizedBox(height: 7),
+                        Expanded(
+                          child: _CharacterArtWindow(
+                            character: character,
+                            iconColor: palette.frameStart,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Row(
+                          children: <Widget>[
+                            _StarRow(filledStars: _starCount(character)),
+                            const Spacer(),
+                            Container(
+                              width: 7,
+                              height: 7,
+                              decoration: BoxDecoration(
+                                color: Colors.white.withValues(alpha: 0.86),
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 5),
+                        Text(
+                          _playerLabel(character),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w900,
+                            fontStyle: FontStyle.italic,
+                            letterSpacing: 0.48,
+                            fontSize: 22,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Positioned(
+                    right: 12,
+                    bottom: 34,
+                    child: Container(
+                      width: 40,
+                      height: 40,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: palette.badge,
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.88),
+                          width: 1.6,
+                        ),
+                      ),
+                      child: Text(
+                        _badgeId(character).toString(),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w900,
+                          fontStyle: FontStyle.italic,
+                          fontSize: 22,
+                          height: 1,
+                        ),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -71,310 +135,123 @@ class CharacterCard extends StatelessWidget {
   }
 }
 
-class _ArtSection extends StatelessWidget {
-  const _ArtSection({required this.character, required this.palette});
+class _CharacterArtWindow extends StatelessWidget {
+  const _CharacterArtWindow({required this.character, required this.iconColor});
 
   final CharacterModel character;
-  final _CardPalette palette;
+  final Color iconColor;
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(10, 10, 10, 8),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(14),
-        child: Stack(
-          fit: StackFit.expand,
-          children: <Widget>[
-            Image.network(
-              character.image,
-              fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => Container(
-                color: scheme.surfaceContainerHighest,
-                alignment: Alignment.center,
-                child: Icon(
-                  Icons.person,
-                  size: 44,
-                  color: scheme.onSurfaceVariant,
-                ),
-              ),
-            ),
-            DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: <Color>[
-                    Colors.transparent,
-                    palette.overlay.withValues(alpha: 0.18),
-                    palette.overlay.withValues(alpha: 0.72),
-                  ],
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                ),
-              ),
-            ),
-            Positioned(
-              left: 8,
-              top: 8,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(
-                  color: palette.badge.withValues(alpha: 0.10),
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(
-                    color: palette.badge.withValues(alpha: 0.35),
-                  ),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Icon(
-                      palette.statusIcon,
-                      size: 14,
-                      color: palette.badge.withValues(alpha: 0.72),
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      palette.statusText,
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: palette.badge.withValues(alpha: 0.72),
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.2,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _InfoSection extends StatelessWidget {
-  const _InfoSection({required this.character, required this.palette});
-
-  final CharacterModel character;
-  final _CardPalette palette;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
+    return ClipPath(
+      clipper: const _CardWindowClipper(),
+      child: Stack(
+        fit: StackFit.expand,
         children: <Widget>[
-          Row(
-            children: <Widget>[
-              _SideOrb(
-                label: 'Ep: ${character.episode.length}',
-                color: palette.badge,
-              ),
-              const Spacer(),
-              _TopBadge(label: 'id: ${character.id}', color: palette.badge),
-              const SizedBox(width: 6),
-              _SideOrb(
-                label: _safeShort(character.gender),
-                color: palette.badge,
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          _NameRibbon(name: character.name, palette: palette),
-          const SizedBox(height: 6),
-          Text(
-            _subtitleText(character),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: scheme.onSurfaceVariant,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.3,
+          const ColoredBox(color: Colors.white),
+          Image.network(
+            character.image,
+            fit: BoxFit.cover,
+            errorBuilder: (_, _, _) => ColoredBox(
+              color: Colors.white,
+              child: Icon(Icons.person, size: 52, color: iconColor),
             ),
           ),
-          const SizedBox(height: 7),
-          _LineInfo(
-            icon: Icons.public,
-            text: 'Origin: ${_safe(character.origin.name)}',
-          ),
-          const SizedBox(height: 4),
-          _LineInfo(
-            icon: Icons.location_on,
-            text: 'Location: ${_safe(character.location.name)}',
-          ),
-          const SizedBox(height: 8),
-          Text(
-            _flavorText(character),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: scheme.onSurface.withValues(alpha: 0.85),
-              fontStyle: FontStyle.italic,
-              height: 1.15,
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: <Color>[
+                  Colors.white.withValues(alpha: 0.18),
+                  Colors.transparent,
+                  Colors.white.withValues(alpha: 0.20),
+                ],
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+              ),
             ),
           ),
         ],
       ),
     );
   }
-
-  static String _subtitleText(CharacterModel character) {
-    final type = character.type.trim();
-    if (type.isNotEmpty) {
-      return '${_safe(character.species)} • $type';
-    }
-    return _safe(character.species);
-  }
-
-  static String _flavorText(CharacterModel character) {
-    final status = character.status.toLowerCase();
-    if (status == 'alive') {
-      return '"Still standing across ${character.episode.length} adventures."';
-    }
-    if (status == 'dead') {
-      return '"A fallen legend remembered in the multiverse."';
-    }
-    return '"Uncharted signals detected. Status unresolved."';
-  }
 }
 
-class _NameRibbon extends StatelessWidget {
-  const _NameRibbon({required this.name, required this.palette});
+class _StarRow extends StatelessWidget {
+  const _StarRow({required this.filledStars});
 
-  final String name;
-  final _CardPalette palette;
+  final int filledStars;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 36,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        gradient: LinearGradient(
-          colors: <Color>[palette.ribbonStart, palette.ribbonEnd],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        border: Border.all(color: palette.frameBorder.withValues(alpha: 0.55)),
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      alignment: Alignment.centerLeft,
-      child: Text(
-        name,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-          color: Colors.white,
-          fontWeight: FontWeight.w800,
-          letterSpacing: 0.4,
-        ),
-      ),
-    );
-  }
-}
-
-class _LineInfo extends StatelessWidget {
-  const _LineInfo({required this.icon, required this.text});
-
-  final IconData icon;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     return Row(
-      children: <Widget>[
-        Icon(icon, size: 13, color: scheme.onSurfaceVariant),
-        const SizedBox(width: 6),
-        Expanded(
-          child: Text(
-            text,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.labelMedium?.copyWith(
-              color: scheme.onSurfaceVariant,
-              fontWeight: FontWeight.w700,
-            ),
+      mainAxisSize: MainAxisSize.min,
+      children: List<Widget>.generate(5, (int index) {
+        return Padding(
+          padding: const EdgeInsets.only(right: 2),
+          child: Icon(
+            index < filledStars ? Icons.star : Icons.star_border,
+            color: Colors.white.withValues(alpha: 0.95),
+            size: 13,
           ),
-        ),
-      ],
+        );
+      }),
     );
   }
 }
 
-class _TopBadge extends StatelessWidget {
-  const _TopBadge({required this.label, required this.color});
-
-  final String label;
-  final Color color;
+class _CardWindowClipper extends CustomClipper<Path> {
+  const _CardWindowClipper();
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      constraints: const BoxConstraints(minWidth: 30, minHeight: 30),
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(999),
-        color: color,
-        border: Border.all(
-          color: Colors.black.withValues(alpha: 0.55),
-          width: 1.6,
-        ),
-        boxShadow: <BoxShadow>[
-          BoxShadow(
-            color: color.withValues(alpha: 0.45),
-            blurRadius: 10,
-            spreadRadius: 1,
-          ),
-        ],
-      ),
-      alignment: Alignment.center,
-      child: Text(
-        label,
-        style: Theme.of(context).textTheme.labelMedium?.copyWith(
-          color: Colors.black,
-          fontWeight: FontWeight.w900,
-        ),
-      ),
-    );
+  Path getClip(Size size) {
+    final width = size.width;
+    final height = size.height;
+    const topCut = 16.0;
+    const notchDepth = 16.0;
+
+    return Path()
+      ..moveTo(0, 0)
+      ..lineTo(width - (topCut * 2.0), 0)
+      ..lineTo(width - topCut, topCut)
+      ..lineTo(width, topCut)
+      ..lineTo(width, height)
+      ..lineTo(width * 0.62, height)
+      ..lineTo(width * 0.52, height - notchDepth)
+      ..lineTo(width * 0.41, height - notchDepth)
+      ..lineTo(width * 0.31, height)
+      ..lineTo(0, height)
+      ..close();
   }
+
+  @override
+  bool shouldReclip(covariant _CardWindowClipper oldClipper) => false;
 }
 
-class _SideOrb extends StatelessWidget {
-  const _SideOrb({required this.label, required this.color});
+class _StripePainter extends CustomPainter {
+  const _StripePainter({required this.color});
 
-  final String label;
   final Color color;
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      constraints: const BoxConstraints(minWidth: 26, minHeight: 26),
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(999),
-        color: color.withValues(alpha: 0.94),
-        border: Border.all(
-          color: Colors.black.withValues(alpha: 0.55),
-          width: 1.4,
-        ),
-      ),
-      alignment: Alignment.center,
-      child: Text(
-        label,
-        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-          color: Colors.black,
-          fontWeight: FontWeight.w900,
-        ),
-      ),
-    );
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 5.5
+      ..style = PaintingStyle.stroke;
+
+    const spacing = 15.0;
+    for (double x = -size.height; x < size.width; x += spacing) {
+      canvas.drawLine(
+        Offset(x, 0),
+        Offset(x + size.height, size.height),
+        paint,
+      );
+    }
   }
+
+  @override
+  bool shouldRepaint(covariant _StripePainter oldDelegate) =>
+      oldDelegate.color != color;
 }
 
 class _CardPalette {
@@ -382,112 +259,100 @@ class _CardPalette {
     required this.frameStart,
     required this.frameEnd,
     required this.frameBorder,
-    required this.panel,
-    required this.overlay,
-    required this.ribbonStart,
-    required this.ribbonEnd,
-    required this.glow,
+    required this.stripeTint,
     required this.badge,
-    required this.statusText,
-    required this.statusIcon,
+    required this.shadow,
   });
 
   final Color frameStart;
   final Color frameEnd;
   final Color frameBorder;
-  final Color panel;
-  final Color overlay;
-  final Color ribbonStart;
-  final Color ribbonEnd;
-  final Color glow;
+  final Color stripeTint;
   final Color badge;
-  final String statusText;
-  final IconData statusIcon;
+  final Color shadow;
 
-  factory _CardPalette.fromStatus({
-    required String status,
-    required ColorScheme scheme,
-    required Brightness brightness,
-  }) {
-    final surfaceBase = brightness == Brightness.dark
-        ? scheme.surfaceContainerHigh
-        : scheme.surface;
+  factory _CardPalette.fromCharacter(CharacterModel character) {
+    final status = character.status.toLowerCase();
 
-    switch (status.toLowerCase()) {
-      case 'alive':
-        return _CardPalette(
-          frameStart: Color.alphaBlend(
-            const Color(0xFF2F7D4E).withValues(alpha: 0.75),
-            surfaceBase,
-          ),
-          frameEnd: Color.alphaBlend(
-            const Color(0xFF65D184).withValues(alpha: 0.45),
-            surfaceBase,
-          ),
-          frameBorder: const Color(0xFF9CF0B5),
-          panel: const Color(0xFF102217),
-          overlay: const Color(0xFF0D3D23),
-          ribbonStart: const Color(0xFF286E44),
-          ribbonEnd: const Color(0xFF4AA86A),
-          glow: const Color(0xFF49C16F),
-          badge: const Color(0xFFB8FF51),
-          statusText: 'ALIVE',
-          statusIcon: Icons.bolt,
-        );
-      case 'dead':
-        return _CardPalette(
-          frameStart: Color.alphaBlend(
-            const Color(0xFF421316).withValues(alpha: 0.80),
-            surfaceBase,
-          ),
-          frameEnd: Color.alphaBlend(
-            const Color(0xFF8D2E3A).withValues(alpha: 0.55),
-            surfaceBase,
-          ),
-          frameBorder: const Color(0xFFFF8B9B),
-          panel: const Color(0xFF2A1014),
-          overlay: const Color(0xFF47111A),
-          ribbonStart: const Color(0xFF6B1E29),
-          ribbonEnd: const Color(0xFF8F2C3A),
-          glow: const Color(0xFFE35372),
-          badge: const Color(0xFFFF5F7A),
-          statusText: 'DEAD',
-          statusIcon: Icons.close,
-        );
-      default:
-        return _CardPalette(
-          frameStart: Color.alphaBlend(
-            const Color(0xFF22254D).withValues(alpha: 0.80),
-            surfaceBase,
-          ),
-          frameEnd: Color.alphaBlend(
-            const Color(0xFF4A4FA4).withValues(alpha: 0.45),
-            surfaceBase,
-          ),
-          frameBorder: const Color(0xFFB0B4FF),
-          panel: const Color(0xFF151B36),
-          overlay: const Color(0xFF1D2255),
-          ribbonStart: const Color(0xFF30367D),
-          ribbonEnd: const Color(0xFF565ED0),
-          glow: const Color(0xFF7E87FF),
-          badge: const Color(0xFF9A8BFF),
-          statusText: 'UNKNOWN',
-          statusIcon: Icons.help_outline,
-        );
+    if (status == 'dead') {
+      return const _CardPalette(
+        frameStart: Color(0xFFFF6A6E),
+        frameEnd: Color(0xFFFF3F43),
+        frameBorder: Color(0xFFFF9699),
+        stripeTint: Color(0x33FFFFFF),
+        badge: Color(0xFFE93A40),
+        shadow: Color(0xFF9F1A22),
+      );
     }
+
+    if (status == 'unknown') {
+      return const _CardPalette(
+        frameStart: Color(0xFF3A65D8),
+        frameEnd: Color(0xFF2748B8),
+        frameBorder: Color(0xFF7FA1FF),
+        stripeTint: Color(0x29FFFFFF),
+        badge: Color(0xFF2E4DBD),
+        shadow: Color(0xFF1B2D77),
+      );
+    }
+
+    if (character.id.isEven) {
+      return const _CardPalette(
+        frameStart: Color(0xFF5ECFA5),
+        frameEnd: Color(0xFF39A77F),
+        frameBorder: Color(0xFF9CF1D1),
+        stripeTint: Color(0x2EFFFFFF),
+        badge: Color(0xFF2FA37A),
+        shadow: Color(0xFF1A6A4E),
+      );
+    }
+
+    return const _CardPalette(
+      frameStart: Color(0xFFFFA21D),
+      frameEnd: Color(0xFFFF6A00),
+      frameBorder: Color(0xFFFFC25E),
+      stripeTint: Color(0x24FFFFFF),
+      badge: Color(0xFFE96909),
+      shadow: Color(0xFF9A3D06),
+    );
   }
 }
 
-String _safe(String value) {
-  if (value.trim().isEmpty) {
-    return 'Unknown';
-  }
-  return value;
+String _teamLabel(CharacterModel character) {
+  final type = character.type.trim();
+  final species = character.species.trim();
+  final fallback = character.status.trim();
+  final raw = type.isNotEmpty
+      ? type
+      : species.isNotEmpty
+      ? species
+      : fallback.isNotEmpty
+      ? fallback
+      : 'Multiverse';
+  return raw.toUpperCase();
 }
 
-String _safeShort(String value) {
-  if (value.trim().isEmpty) {
-    return '?';
+String _playerLabel(CharacterModel character) {
+  final label = character.name.trim();
+  if (label.isEmpty) {
+    return 'UNKNOWN';
   }
-  return value.trim()[0].toUpperCase();
+  return label.toUpperCase();
+}
+
+int _starCount(CharacterModel character) {
+  final episodes = character.episode.length;
+  final stars = (episodes / 10).ceil();
+  return stars.clamp(1, 5);
+}
+
+int _badgeId(CharacterModel character) {
+  if (character.id <= 99) {
+    return character.id;
+  }
+  final compact = character.id % 100;
+  if (compact == 0) {
+    return 100;
+  }
+  return compact;
 }
