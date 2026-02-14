@@ -70,6 +70,33 @@ class CharacterCard extends StatelessWidget {
               child: Icon(Icons.person, size: 52, color: palette.frameStart),
             ),
           ),
+          Positioned(
+            right: 5,
+            bottom: 5,
+            child: Container(
+              width: 40,
+              height: 40,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: palette.badge,
+                border: Border.all(
+                  color: Colors.white.withValues(alpha: 0.88),
+                  width: 1.6,
+                ),
+              ),
+              child: Text(
+                _buildIdLabel(character).toString(),
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w900,
+                  fontStyle: FontStyle.italic,
+                  fontSize: 22,
+                  height: 1,
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );
@@ -155,33 +182,6 @@ class CharacterCard extends StatelessWidget {
                               fontStyle: FontStyle.italic,
                               letterSpacing: 0.48,
                               fontSize: 17,
-                            ),
-                          ),
-                        ),
-                      ),
-                      Positioned(
-                        right: 12,
-                        bottom: 50,
-                        child: Container(
-                          width: 40,
-                          height: 40,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: palette.badge,
-                            border: Border.all(
-                              color: Colors.white.withValues(alpha: 0.88),
-                              width: 1.6,
-                            ),
-                          ),
-                          child: Text(
-                            _buildIdLabel(character).toString(),
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w900,
-                              fontStyle: FontStyle.italic,
-                              fontSize: 22,
-                              height: 1,
                             ),
                           ),
                         ),
