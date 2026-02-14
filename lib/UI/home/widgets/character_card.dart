@@ -104,94 +104,81 @@ class CharacterCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 320),
-        child: AspectRatio(
-          aspectRatio: 0.69,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(18),
-              gradient: LinearGradient(
-                colors: <Color>[palette.frameStart, palette.frameEnd],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              border: Border.all(color: palette.frameBorder, width: 2),
-              boxShadow: <BoxShadow>[
-                BoxShadow(
-                  color: palette.shadow.withValues(alpha: 0.34),
-                  blurRadius: 24,
-                  spreadRadius: -7,
-                  offset: const Offset(0, 14),
-                ),
-              ],
-            ),
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final maxLabelWidth = (constraints.maxWidth / 2) - 20;
-
-                return ClipRRect(
-                  borderRadius: BorderRadius.circular(16),
-                  child: Stack(
-                    children: <Widget>[
-                      Positioned.fill(
-                        child: CustomPaint(
-                          painter: StripePainter(color: palette.stripeTint),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            const SizedBox(height: 25),
-                            Expanded(child: _buildAvatar()),
-                            const SizedBox(height: 35),
-                          ],
-                        ),
-                      ),
-                      Positioned(
-                        top: 10,
-                        left: 10,
-                        child: Text(
-                          _teamLabel(character),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w900,
-                            fontStyle: FontStyle.italic,
-                            letterSpacing: 0.55,
-                            fontSize: 15,
-                          ),
-                        ),
-                      ),
-                      Positioned(
-                        top: 30,
-                        left: 10,
-                        child: SizedBox(
-                          width: maxLabelWidth,
-                          child: Text(
-                            _buildNameLabel(character),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w900,
-                              fontStyle: FontStyle.italic,
-                              letterSpacing: 0.48,
-                              fontSize: 17,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-              },
-            ),
+    return AspectRatio(
+      aspectRatio: 0.70,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(18),
+          gradient: LinearGradient(
+            colors: <Color>[palette.frameStart, palette.frameEnd],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
           ),
+          border: Border.all(color: palette.frameBorder, width: 2),
+        ),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final maxLabelWidth = (constraints.maxWidth / 2) - 20;
+
+            return ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: Stack(
+                children: <Widget>[
+                  Positioned.fill(
+                    child: CustomPaint(
+                      painter: StripePainter(color: palette.stripeTint),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        const SizedBox(height: 25),
+                        Expanded(child: _buildAvatar()),
+                        const SizedBox(height: 35),
+                      ],
+                    ),
+                  ),
+                  Positioned(
+                    top: 10,
+                    left: 10,
+                    child: Text(
+                      _teamLabel(character),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w900,
+                        fontStyle: FontStyle.italic,
+                        letterSpacing: 0.55,
+                        fontSize: 15,
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    top: 30,
+                    left: 10,
+                    child: SizedBox(
+                      width: maxLabelWidth,
+                      child: Text(
+                        _buildNameLabel(character),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w900,
+                          fontStyle: FontStyle.italic,
+                          letterSpacing: 0.48,
+                          fontSize: 17,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
         ),
       ),
     );
