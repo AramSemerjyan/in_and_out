@@ -30,11 +30,13 @@ extension GetItInjectableX on _i174.GetIt {
     _i526.EnvironmentFilter? environmentFilter,
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
-    gh.factory<_i152.CharactersRepo>(() => _i152.CharactersRepoImpl());
-    gh.factory<_i529.StorageServiceBase>(() => _i529.StorageService());
+    gh.singleton<_i529.StorageServiceBase>(() => _i529.StorageService());
     gh.factory<_i718.ApiServiceBase>(() => _i718.ApiService());
     gh.factory<_i280.CharacterAPIService>(
       () => _i280.CharacterAPIServiceImpl(gh<_i718.ApiServiceBase>()),
+    );
+    gh.factory<_i152.CharactersRepo>(
+      () => _i152.CharactersRepoImpl(gh<_i529.StorageServiceBase>()),
     );
     gh.factory<_i664.CharactersService>(
       () => _i664.CharactersServiceImpl(

@@ -4,13 +4,13 @@ part 'character_model.g.dart';
 
 @JsonSerializable()
 class CharacterPlace {
-  const CharacterPlace({this.name = '', this.url = ''});
-
   @JsonKey(defaultValue: '')
   final String name;
 
   @JsonKey(defaultValue: '')
   final String url;
+
+  const CharacterPlace({this.name = '', this.url = ''});
 
   factory CharacterPlace.fromJson(Map<String, dynamic> json) =>
       _$CharacterPlaceFromJson(json);
