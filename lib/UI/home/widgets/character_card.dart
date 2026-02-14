@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:in_and_out_20_min_adventure/UI/home/widgets/character_status_badge.dart';
 
 import '../../../models/character_model.dart';
 import 'background_painter.dart';
@@ -102,6 +103,53 @@ class CharacterCard extends StatelessWidget {
     );
   }
 
+  Widget _buildPictureStack() {
+    return LayoutBuilder(
+      builder: (_, constraints) {
+        return Stack(
+          children: [
+            _buildAvatar(),
+            Positioned(
+              child: SizedBox(
+                width: (constraints.maxWidth / 2) - 20,
+                child: Text(
+                  _teamLabel(character),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w900,
+                    fontStyle: FontStyle.italic,
+                    letterSpacing: 0.55,
+                    fontSize: 15,
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              bottom: 0,
+              child: SizedBox(
+                width: (constraints.maxWidth / 2) - 30,
+                child: Text(
+                  character.gender.toUpperCase(),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w900,
+                    fontStyle: FontStyle.italic,
+                    letterSpacing: 0.48,
+                    fontSize: 17,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return AspectRatio(
@@ -116,69 +164,58 @@ class CharacterCard extends StatelessWidget {
           ),
           border: Border.all(color: palette.frameBorder, width: 2),
         ),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final maxLabelWidth = (constraints.maxWidth / 2) - 20;
-
-            return ClipRRect(
-              borderRadius: BorderRadius.circular(16),
-              child: Stack(
-                children: <Widget>[
-                  Positioned.fill(
-                    child: CustomPaint(
-                      painter: StripePainter(color: palette.stripeTint),
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        const SizedBox(height: 25),
-                        Expanded(child: _buildAvatar()),
-                        const SizedBox(height: 35),
-                      ],
-                    ),
-                  ),
-                  Positioned(
-                    top: 10,
-                    left: 10,
+        child: Padding(
+          padding: const EdgeInsets.all(8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 5,
+            children: [
+              Row(
+                children: [
+                  Expanded(
                     child: Text(
-                      _teamLabel(character),
+                      _buildNameLabel(character),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.w900,
                         fontStyle: FontStyle.italic,
-                        letterSpacing: 0.55,
-                        fontSize: 15,
+                        letterSpacing: 0.48,
+                        fontSize: 17,
                       ),
                     ),
                   ),
-                  Positioned(
-                    top: 30,
-                    left: 10,
-                    child: SizedBox(
-                      width: maxLabelWidth,
-                      child: Text(
-                        _buildNameLabel(character),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w900,
-                          fontStyle: FontStyle.italic,
-                          letterSpacing: 0.48,
-                          fontSize: 17,
-                        ),
-                      ),
-                    ),
-                  ),
+                  CharacterStatusBadge(status: character.status),
                 ],
               ),
-            );
-          },
+              Expanded(child: _buildPictureStack()),
+              Text(
+                'Origin: ${character.origin.name}',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w900,
+                  fontStyle: FontStyle.italic,
+                  letterSpacing: 0.55,
+                  fontSize: 15,
+                ),
+              ),
+              Text(
+                'Location: ${character.location.name}',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w900,
+                  fontStyle: FontStyle.italic,
+                  letterSpacing: 0.55,
+                  fontSize: 15,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

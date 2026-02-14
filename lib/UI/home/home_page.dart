@@ -39,7 +39,7 @@ class _HomePageState extends State<HomePage> {
                 itemCount: vm.state.data!.length,
                 itemBuilder: (context, index) {
                   final item = vm.state.data![index];
-                  return CharacterCard(character: item);
+                  return CharacterCard(key: ValueKey(item.id), character: item);
                 },
               );
             } else {
