@@ -33,7 +33,13 @@ class ApiService implements ApiServiceBase {
           Headers.acceptHeader: Headers.jsonContentType,
         },
       ),
-    );
+    )..interceptors.add(LogInterceptor(
+        request: true,
+        requestBody: true,
+        responseBody: false,
+        responseHeader: false,
+        requestHeader: false,
+      ));
   }
 
   @override

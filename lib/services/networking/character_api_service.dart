@@ -1,15 +1,13 @@
-import 'dart:ffi';
-
 import 'package:injectable/injectable.dart';
 
 import '../../models/character_model.dart';
 import '../../models/result_page.dart';
 import 'api_service.dart';
-import 'api_exception.dart';
 import 'endpints.dart';
 
 abstract class CharacterAPIService {
-  Future<ResultPage<CharacterModel>> fetchCharacters({int page = 1});
+  Future<ResultPage<CharacterModel>> refreshCharacters();
+  Future<ResultPage<CharacterModel>> loadMore();
 }
 
 @Injectable(as: CharacterAPIService)
@@ -21,10 +19,10 @@ class CharacterAPIServiceImpl implements CharacterAPIService {
   CharacterAPIServiceImpl(this._apiService);
 
   @override
-  Future<ResultPage<CharacterModel>> fetchCharacters({int page = 1}) async {
+  Future<ResultPage<CharacterModel>> refreshCharacters() async {
     final response = await _apiService.get<Map<String, dynamic>>(
       Endpints.character.path,
-      queryParameters: <String, dynamic>{'page': page},
+      queryParameters: <String, dynamic>{'page': 1},
     );
 
     _cachedResult = ResultPage<CharacterModel>.fromJson(
@@ -35,6 +33,7 @@ class CharacterAPIServiceImpl implements CharacterAPIService {
     return _cachedResult;
   }
 
+  @override
   Future<ResultPage<CharacterModel>> loadMore() async {
     if (_cachedResult.info.canLoadMore) {
       final page = _cachedResult.info.currentPage + 1;

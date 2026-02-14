@@ -11,9 +11,9 @@ import 'widgets/character_card.dart';
 class HomePage extends StatefulWidget {
   static Widget build() {
     return ChangeNotifierProvider<HomePageVM>(
-        create: (_) => getIt.get<HomePageVM>(),
-        child: HomePage(),
-      );
+      create: (_) => getIt.get<HomePageVM>(),
+      child: HomePage(),
+    );
   }
 
   const HomePage({super.key});
@@ -23,6 +23,9 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  final ScrollController _scrollController = ScrollController();
+  bool _isLoadingMore = false;
+
   Widget _buildLoader() {
     return const Center(child: CircularProgressIndicator());
   }
@@ -35,12 +38,36 @@ class _HomePageState extends State<HomePage> {
     return const Center(child: Text('No data available'));
   }
 
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(_onScroll);
+  }
+
+  @override
+  void dispose() {
+    _scrollController.removeListener(_onScroll);
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _onScroll() async {
+    if (_scrollController.position.pixels >=
+            _scrollController.position.maxScrollExtent - 200 &&
+        !_isLoadingMore) {
+      _isLoadingMore = true;
+      await context.read<HomePageVM>().loadMoreCharacters();
+      _isLoadingMore = false;
+    }
+  }
+
   Widget _buildContent(List<CharacterModel> characters) {
     return RefreshIndicator(
       onRefresh: () async {
         await context.read<HomePageVM>().refreshCharacters();
       },
       child: MasonryGridView.builder(
+        controller: _scrollController,
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 20),
         gridDelegate: const SliverSimpleGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2,
@@ -61,18 +88,18 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       appBar: AppBar(title: const Text('Home')),
       body: Consumer<HomePageVM>(
-          builder: (_, vm, _) {
-            if (vm.state.loadingState == LoadingState.loading) {
-              return _buildLoader();
-            } else if (vm.state.loadingState == LoadingState.error) {
-              return _buildError();
-            } else if (vm.state.data != null) {
-              return _buildContent(vm.state.data ?? []);
-            } else {
-              return _buildEmpty();
-            }
-          },
-        ),
+        builder: (_, vm, _) {
+          if (vm.state.loadingState == LoadingState.loading) {
+            return _buildLoader();
+          } else if (vm.state.loadingState == LoadingState.error) {
+            return _buildError();
+          } else if (vm.state.data != null) {
+            return _buildContent(vm.state.data ?? []);
+          } else {
+            return _buildEmpty();
+          }
+        },
+      ),
     );
   }
 }

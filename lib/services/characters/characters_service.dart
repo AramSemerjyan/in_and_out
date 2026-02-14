@@ -5,19 +5,21 @@ import 'package:injectable/injectable.dart';
 
 abstract class CharactersService {
   Future<List<CharacterModel>> getCachedCharacters();
-  Future<List<CharacterModel>> fetchCharacters();
+
+  Future<List<CharacterModel>> refreshCharacters();
+  Future<List<CharacterModel>> loadMoreCharacters();
 }
 
 @Injectable(as: CharactersService)
 class CharactersServiceImpl implements CharactersService {
-  final CharacterAPIService _fetchCharacterService;
+  final CharacterAPIService _charactersAPIService;
   final CharactersRepo _charactersRepo;
 
-  CharactersServiceImpl(this._fetchCharacterService, this._charactersRepo);
+  CharactersServiceImpl(this._charactersAPIService, this._charactersRepo);
 
   @override
-  Future<List<CharacterModel>> fetchCharacters() async {
-    final response = await _fetchCharacterService.fetchCharacters();
+  Future<List<CharacterModel>> refreshCharacters() async {
+    final response = await _charactersAPIService.refreshCharacters();
 
     if (response.results.isNotEmpty) {
       _charactersRepo.saveCharacters(characters: response.results);
@@ -29,5 +31,14 @@ class CharactersServiceImpl implements CharactersService {
   @override
   Future<List<CharacterModel>> getCachedCharacters() {
     return _charactersRepo.getCharacters();
+  }
+
+  @override
+  Future<List<CharacterModel>> loadMoreCharacters() async {
+    final result = await _charactersAPIService.loadMore();
+    if (result.results.isNotEmpty) {
+      _charactersRepo.saveCharacters(characters: result.results);
+    }
+    return result.results;
   }
 }

@@ -5,6 +5,7 @@ import 'package:injectable/injectable.dart';
 
 abstract class HomePageVM extends AppNotifier<List<CharacterModel>> {
   Future<void> refreshCharacters();
+  Future<void> loadMoreCharacters();
 }
 
 @Injectable(as: HomePageVM)
@@ -21,7 +22,7 @@ class HomePageVMImpl extends HomePageVM {
       final characters = await _charactersService.getCachedCharacters();
       successState(characters);
 
-      final fetchedCharacters = await _charactersService.fetchCharacters();
+      final fetchedCharacters = await _charactersService.refreshCharacters();
       successState(fetchedCharacters);
     } catch (e) {
       errorState(e.toString());
@@ -30,8 +31,13 @@ class HomePageVMImpl extends HomePageVM {
 
   @override
   Future<void> refreshCharacters() async {
-    final characters = await _charactersService.fetchCharacters();
-
+    final characters = await _charactersService.refreshCharacters();
     successState(characters);
+  }
+
+  @override
+  Future<void> loadMoreCharacters() async {
+    final moreCharacters = await _charactersService.loadMoreCharacters();
+    successState(moreCharacters);
   }
 }
