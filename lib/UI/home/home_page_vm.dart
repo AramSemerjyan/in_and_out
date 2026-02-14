@@ -18,8 +18,11 @@ class HomePageVMImpl extends HomePageVM {
   Future<void> _fetch() async {
     try {
       loadingState();
-      final characters = await _charactersService.getCharacters();
+      final characters = await _charactersService.getCachedCharacters();
       successState(characters);
+
+      final fetchedCharacters = await _charactersService.fetchCharacters();
+      successState(fetchedCharacters);
     } catch (e) {
       errorState(e.toString());
     }

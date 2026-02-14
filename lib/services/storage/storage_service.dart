@@ -77,7 +77,7 @@ abstract class StorageServiceBase {
   Future<void> deleteDatabaseFile();
 }
 
-@LazySingleton(as: StorageServiceBase)
+@Injectable(as: StorageServiceBase)
 class StorageService implements StorageServiceBase {
   Database? _database;
   String? _dbPath;

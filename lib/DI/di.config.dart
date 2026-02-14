@@ -16,6 +16,8 @@ import 'package:in_and_out_20_min_adventure/services/networking/api_service.dart
     as _i718;
 import 'package:in_and_out_20_min_adventure/services/networking/fetch_character_service.dart'
     as _i806;
+import 'package:in_and_out_20_min_adventure/services/repo/characters_repo.dart'
+    as _i152;
 import 'package:in_and_out_20_min_adventure/services/storage/storage_service.dart'
     as _i529;
 import 'package:in_and_out_20_min_adventure/UI/home/home_page_vm.dart' as _i510;
@@ -28,13 +30,17 @@ extension GetItInjectableX on _i174.GetIt {
     _i526.EnvironmentFilter? environmentFilter,
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
-    gh.lazySingleton<_i529.StorageServiceBase>(() => _i529.StorageService());
+    gh.factory<_i152.CharactersRepo>(() => _i152.CharactersRepoImpl());
+    gh.factory<_i529.StorageServiceBase>(() => _i529.StorageService());
     gh.factory<_i718.ApiServiceBase>(() => _i718.ApiService());
     gh.factory<_i806.FetchCharacterServiceBase>(
       () => _i806.FetchCharacterService(gh<_i718.ApiServiceBase>()),
     );
     gh.factory<_i664.CharactersService>(
-      () => _i664.CharactersServiceImpl(gh<_i806.FetchCharacterServiceBase>()),
+      () => _i664.CharactersServiceImpl(
+        gh<_i806.FetchCharacterServiceBase>(),
+        gh<_i152.CharactersRepo>(),
+      ),
     );
     gh.factory<_i510.HomePageVM>(
       () => _i510.HomePageVMImpl(gh<_i664.CharactersService>()),
