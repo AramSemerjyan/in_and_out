@@ -4,6 +4,7 @@ import 'package:in_and_out_20_min_adventure/DI/di.dart';
 import 'package:provider/provider.dart';
 
 import '../../app/loading_state.dart';
+import '../../models/character_model.dart';
 import 'home_page_vm.dart';
 import 'widgets/character_card.dart';
 
@@ -15,6 +16,34 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  Widget _buildLoader() {
+    return const Center(child: CircularProgressIndicator());
+  }
+
+  Widget _buildError() {
+    return const Center(child: Text('An error occurred'));
+  }
+
+  Widget _buildEmpty() {
+    return const Center(child: Text('No data available'));
+  }
+
+  Widget _buildContent(List<CharacterModel> characters) {
+    return MasonryGridView.builder(
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 20),
+      gridDelegate: const SliverSimpleGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+      ),
+      crossAxisSpacing: 12,
+      mainAxisSpacing: 12,
+      itemCount: characters.length,
+      itemBuilder: (context, index) {
+        final item = characters[index];
+        return CharacterCard(key: ValueKey(item.id), character: item);
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -24,26 +53,13 @@ class _HomePageState extends State<HomePage> {
         child: Consumer<HomePageVM>(
           builder: (_, vm, _) {
             if (vm.state.loadingState == LoadingState.loading) {
-              return const Center(child: CircularProgressIndicator());
+              return _buildLoader();
             } else if (vm.state.loadingState == LoadingState.error) {
-              return const Center(child: Text('An error occurred'));
+              return _buildError();
             } else if (vm.state.data != null) {
-              return MasonryGridView.builder(
-                padding: const EdgeInsets.fromLTRB(14, 12, 14, 20),
-                gridDelegate:
-                    const SliverSimpleGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                    ),
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 12,
-                itemCount: vm.state.data!.length,
-                itemBuilder: (context, index) {
-                  final item = vm.state.data![index];
-                  return CharacterCard(key: ValueKey(item.id), character: item);
-                },
-              );
+              return _buildContent(vm.state.data ?? []);
             } else {
-              return const Center(child: Text('No data available'));
+              return _buildEmpty();
             }
           },
         ),
