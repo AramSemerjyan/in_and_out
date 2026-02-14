@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:in_and_out_20_min_adventure/UI/home/widgets/character_status_badge.dart';
 
 import '../../../models/character_model.dart';
-import 'background_painter.dart';
 import 'char_card_image_clipper.dart';
 
 class CharacterCard extends StatelessWidget {
@@ -121,7 +120,7 @@ class CharacterCard extends StatelessWidget {
                     fontWeight: FontWeight.w900,
                     fontStyle: FontStyle.italic,
                     letterSpacing: 0.55,
-                    fontSize: 15,
+                    fontSize: 17,
                   ),
                 ),
               ),

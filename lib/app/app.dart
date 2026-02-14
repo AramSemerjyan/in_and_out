@@ -51,7 +51,7 @@ class _AppState extends State<App> {
       case AppRoutes.home:
         return MaterialPageRoute<void>(
           settings: settings,
-          builder: (_) => const HomePage(),
+          builder: (_) => HomePage.build(),
         );
       default:
         return MaterialPageRoute<void>(

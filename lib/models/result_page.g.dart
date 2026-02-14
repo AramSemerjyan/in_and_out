@@ -9,15 +9,13 @@ part of 'result_page.dart';
 PageInfo _$PageInfoFromJson(Map<String, dynamic> json) => PageInfo(
   count: json['count'] == null ? 0 : PageInfo._intFromJson(json['count']),
   pages: json['pages'] == null ? 0 : PageInfo._intFromJson(json['pages']),
-  next: json['next'] as String?,
-  prev: json['prev'] as String?,
+  currentPage: (json['currentPage'] as num?)?.toInt() ?? 1,
 );
 
 Map<String, dynamic> _$PageInfoToJson(PageInfo instance) => <String, dynamic>{
   'count': instance.count,
   'pages': instance.pages,
-  'next': instance.next,
-  'prev': instance.prev,
+  'currentPage': instance.currentPage,
 };
 
 ResultPage<T> _$ResultPageFromJson<T>(

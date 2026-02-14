@@ -3,7 +3,6 @@ import 'package:in_and_out_20_min_adventure/utils/app_logger.dart';
 import 'package:injectable/injectable.dart';
 
 import '../../Constants/app_configuration.dart';
-import 'api_exception.dart';
 
 abstract class ApiServiceBase {
   Future<Response<T>> get<T>(

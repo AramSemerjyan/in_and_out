@@ -14,8 +14,8 @@ import 'package:in_and_out_20_min_adventure/services/characters/characters_servi
     as _i664;
 import 'package:in_and_out_20_min_adventure/services/networking/api_service.dart'
     as _i718;
-import 'package:in_and_out_20_min_adventure/services/networking/fetch_character_service.dart'
-    as _i806;
+import 'package:in_and_out_20_min_adventure/services/networking/character_api_service.dart'
+    as _i280;
 import 'package:in_and_out_20_min_adventure/services/repo/characters_repo.dart'
     as _i152;
 import 'package:in_and_out_20_min_adventure/services/storage/storage_service.dart'
@@ -33,12 +33,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i152.CharactersRepo>(() => _i152.CharactersRepoImpl());
     gh.factory<_i529.StorageServiceBase>(() => _i529.StorageService());
     gh.factory<_i718.ApiServiceBase>(() => _i718.ApiService());
-    gh.factory<_i806.FetchCharacterServiceBase>(
-      () => _i806.FetchCharacterService(gh<_i718.ApiServiceBase>()),
+    gh.factory<_i280.CharacterAPIService>(
+      () => _i280.CharacterAPIServiceImpl(gh<_i718.ApiServiceBase>()),
     );
     gh.factory<_i664.CharactersService>(
       () => _i664.CharactersServiceImpl(
-        gh<_i806.FetchCharacterServiceBase>(),
+        gh<_i280.CharacterAPIService>(),
         gh<_i152.CharactersRepo>(),
       ),
     );

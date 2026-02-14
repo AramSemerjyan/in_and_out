@@ -9,6 +9,13 @@ import 'home_page_vm.dart';
 import 'widgets/character_card.dart';
 
 class HomePage extends StatefulWidget {
+  static Widget build() {
+    return ChangeNotifierProvider<HomePageVM>(
+        create: (_) => getIt.get<HomePageVM>(),
+        child: HomePage(),
+      );
+  }
+
   const HomePage({super.key});
 
   @override
@@ -29,18 +36,23 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _buildContent(List<CharacterModel> characters) {
-    return MasonryGridView.builder(
-      padding: const EdgeInsets.fromLTRB(14, 12, 14, 20),
-      gridDelegate: const SliverSimpleGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-      ),
-      crossAxisSpacing: 12,
-      mainAxisSpacing: 12,
-      itemCount: characters.length,
-      itemBuilder: (context, index) {
-        final item = characters[index];
-        return CharacterCard(key: ValueKey(item.id), character: item);
+    return RefreshIndicator(
+      onRefresh: () async {
+        await context.read<HomePageVM>().refreshCharacters();
       },
+      child: MasonryGridView.builder(
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 20),
+        gridDelegate: const SliverSimpleGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+        ),
+        crossAxisSpacing: 12,
+        mainAxisSpacing: 12,
+        itemCount: characters.length,
+        itemBuilder: (context, index) {
+          final item = characters[index];
+          return CharacterCard(key: ValueKey(item.id), character: item);
+        },
+      ),
     );
   }
 
@@ -48,9 +60,7 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Home')),
-      body: ChangeNotifierProvider<HomePageVM>(
-        create: (_) => getIt.get<HomePageVM>(),
-        child: Consumer<HomePageVM>(
+      body: Consumer<HomePageVM>(
           builder: (_, vm, _) {
             if (vm.state.loadingState == LoadingState.loading) {
               return _buildLoader();
@@ -63,7 +73,6 @@ class _HomePageState extends State<HomePage> {
             }
           },
         ),
-      ),
     );
   }
 }
