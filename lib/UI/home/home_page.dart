@@ -7,6 +7,7 @@ import '../../app/loading_state.dart';
 import '../../models/character_model.dart';
 import 'home_page_vm.dart';
 import 'widgets/character_card.dart';
+import 'widgets/theme_switcher.dart';
 
 class HomePage extends StatefulWidget {
   static Widget build() {
@@ -86,7 +87,10 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Home')),
+      appBar: AppBar(
+        title: const Text('Home'),
+        actions: const [ThemeSwitcher()],
+      ),
       body: Consumer<HomePageVM>(
         builder: (_, vm, _) {
           if (vm.state.loadingState == LoadingState.loading) {

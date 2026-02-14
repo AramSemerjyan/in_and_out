@@ -25,7 +25,6 @@ class HomePageVMImpl extends HomePageVM {
       final fetchedCharacters = await _charactersService.refreshCharacters();
       successState(fetchedCharacters);
     } catch (e) {
-      print(e);
       errorState(e.toString());
     }
   }

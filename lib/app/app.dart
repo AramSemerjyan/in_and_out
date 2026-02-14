@@ -1,32 +1,19 @@
 import 'package:flutter/material.dart';
 
+import 'package:provider/provider.dart';
 import '../UI/home/home_page.dart';
+import 'theme_notifier.dart';
 
-class App extends StatefulWidget {
+class App extends StatelessWidget {
   const App({super.key});
 
   @override
-  State<App> createState() => _AppState();
-}
-
-class _AppState extends State<App> {
-  ThemeMode _themeMode = ThemeMode.system;
-
-  void setThemeMode(ThemeMode mode) {
-    if (_themeMode == mode) {
-      return;
-    }
-    setState(() {
-      _themeMode = mode;
-    });
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final themeNotifier = Provider.of<ThemeNotifier>(context);
     return MaterialApp(
       title: 'In And Out: 20 Min Adventure',
       debugShowCheckedModeBanner: false,
-      themeMode: _themeMode,
+      themeMode: themeNotifier.themeMode,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
         useMaterial3: true,
@@ -74,9 +61,7 @@ class _UnknownRoutePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
-        child: Text('Page not found: ${routeName ?? 'unknown'}'),
-      ),
+      body: Center(child: Text('Page not found: ${routeName ?? 'unknown'}')),
     );
   }
 }
