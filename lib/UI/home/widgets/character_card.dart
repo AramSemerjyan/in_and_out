@@ -1,16 +1,82 @@
 import 'package:flutter/material.dart';
 
 import '../../../models/character_model.dart';
+import 'background_painter.dart';
+import 'char_card_image_clipper.dart';
 
 class CharacterCard extends StatelessWidget {
   final CharacterModel character;
 
-  const CharacterCard({super.key, required this.character});
+  late final palette = _CardPalette.fromCharacter(character);
+
+  CharacterCard({super.key, required this.character});
+
+  String _teamLabel(CharacterModel character) {
+    final type = character.type.trim();
+    final species = character.species.trim();
+    final fallback = character.status.trim();
+    final raw = type.isNotEmpty
+        ? type
+        : species.isNotEmpty
+        ? species
+        : fallback.isNotEmpty
+        ? fallback
+        : 'Multiverse';
+    return raw.toUpperCase();
+  }
+
+  String _buildNameLabel(CharacterModel character) {
+    final label = character.name.trim();
+    if (label.isEmpty) {
+      return 'UNKNOWN';
+    }
+    return label.toUpperCase();
+  }
+
+  int _buildIdLabel(CharacterModel character) {
+    if (character.id <= 99) {
+      return character.id;
+    }
+    final compact = character.id % 100;
+    if (compact == 0) {
+      return 100;
+    }
+    return compact;
+  }
+
+  Widget _buildAvatar() {
+    return ClipPath(
+      clipper: const CardWindowClipper(),
+      child: Stack(
+        fit: StackFit.expand,
+        children: <Widget>[
+          const ColoredBox(color: Colors.white),
+          Image.network(
+            character.image,
+            fit: BoxFit.cover,
+            loadingBuilder: (context, child, loadingProgress) {
+              if (loadingProgress == null) {
+                return child;
+              }
+              return Center(
+                child: CircularProgressIndicator(
+                  strokeWidth: 2.5,
+                  color: palette.frameStart,
+                ),
+              );
+            },
+            errorBuilder: (_, _, _) => ColoredBox(
+              color: Colors.white,
+              child: Icon(Icons.person, size: 52, color: palette.frameStart),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    final palette = _CardPalette.fromCharacter(character);
-
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 320),
@@ -34,21 +100,34 @@ class CharacterCard extends StatelessWidget {
                 ),
               ],
             ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(16),
-              child: Stack(
-                children: <Widget>[
-                  Positioned.fill(
-                    child: CustomPaint(
-                      painter: _StripePainter(color: palette.stripeTint),
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        Text(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final maxLabelWidth = (constraints.maxWidth / 2) - 20;
+
+                return ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: Stack(
+                    children: <Widget>[
+                      Positioned.fill(
+                        child: CustomPaint(
+                          painter: StripePainter(color: palette.stripeTint),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            const SizedBox(height: 25),
+                            Expanded(child: _buildAvatar()),
+                            const SizedBox(height: 35),
+                          ],
+                        ),
+                      ),
+                      Positioned(
+                        top: 10,
+                        left: 10,
+                        child: Text(
                           _teamLabel(character),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -60,198 +139,63 @@ class CharacterCard extends StatelessWidget {
                             fontSize: 15,
                           ),
                         ),
-                        const SizedBox(height: 7),
-                        Expanded(
-                          child: _CharacterArtWindow(
-                            character: character,
-                            iconColor: palette.frameStart,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Row(
-                          children: <Widget>[
-                            _StarRow(filledStars: _starCount(character)),
-                            const Spacer(),
-                            Container(
-                              width: 7,
-                              height: 7,
-                              decoration: BoxDecoration(
-                                color: Colors.white.withValues(alpha: 0.86),
-                                shape: BoxShape.circle,
-                              ),
+                      ),
+                      Positioned(
+                        top: 30,
+                        left: 10,
+                        child: SizedBox(
+                          width: maxLabelWidth,
+                          child: Text(
+                            _buildNameLabel(character),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w900,
+                              fontStyle: FontStyle.italic,
+                              letterSpacing: 0.48,
+                              fontSize: 17,
                             ),
-                          ],
-                        ),
-                        const SizedBox(height: 5),
-                        Text(
-                          _playerLabel(character),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w900,
-                            fontStyle: FontStyle.italic,
-                            letterSpacing: 0.48,
-                            fontSize: 22,
                           ),
                         ),
-                      ],
-                    ),
-                  ),
-                  Positioned(
-                    right: 12,
-                    bottom: 34,
-                    child: Container(
-                      width: 40,
-                      height: 40,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: palette.badge,
-                        border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.88),
-                          width: 1.6,
+                      ),
+                      Positioned(
+                        right: 12,
+                        bottom: 50,
+                        child: Container(
+                          width: 40,
+                          height: 40,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: palette.badge,
+                            border: Border.all(
+                              color: Colors.white.withValues(alpha: 0.88),
+                              width: 1.6,
+                            ),
+                          ),
+                          child: Text(
+                            _buildIdLabel(character).toString(),
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w900,
+                              fontStyle: FontStyle.italic,
+                              fontSize: 22,
+                              height: 1,
+                            ),
+                          ),
                         ),
                       ),
-                      child: Text(
-                        _badgeId(character).toString(),
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w900,
-                          fontStyle: FontStyle.italic,
-                          fontSize: 22,
-                          height: 1,
-                        ),
-                      ),
-                    ),
+                    ],
                   ),
-                ],
-              ),
+                );
+              },
             ),
           ),
         ),
       ),
     );
   }
-}
-
-class _CharacterArtWindow extends StatelessWidget {
-  const _CharacterArtWindow({required this.character, required this.iconColor});
-
-  final CharacterModel character;
-  final Color iconColor;
-
-  @override
-  Widget build(BuildContext context) {
-    return ClipPath(
-      clipper: const _CardWindowClipper(),
-      child: Stack(
-        fit: StackFit.expand,
-        children: <Widget>[
-          const ColoredBox(color: Colors.white),
-          Image.network(
-            character.image,
-            fit: BoxFit.cover,
-            errorBuilder: (_, _, _) => ColoredBox(
-              color: Colors.white,
-              child: Icon(Icons.person, size: 52, color: iconColor),
-            ),
-          ),
-          DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: <Color>[
-                  Colors.white.withValues(alpha: 0.18),
-                  Colors.transparent,
-                  Colors.white.withValues(alpha: 0.20),
-                ],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _StarRow extends StatelessWidget {
-  const _StarRow({required this.filledStars});
-
-  final int filledStars;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: List<Widget>.generate(5, (int index) {
-        return Padding(
-          padding: const EdgeInsets.only(right: 2),
-          child: Icon(
-            index < filledStars ? Icons.star : Icons.star_border,
-            color: Colors.white.withValues(alpha: 0.95),
-            size: 13,
-          ),
-        );
-      }),
-    );
-  }
-}
-
-class _CardWindowClipper extends CustomClipper<Path> {
-  const _CardWindowClipper();
-
-  @override
-  Path getClip(Size size) {
-    final width = size.width;
-    final height = size.height;
-    const topCut = 16.0;
-    const notchDepth = 16.0;
-
-    return Path()
-      ..moveTo(0, 0)
-      ..lineTo(width - (topCut * 2.0), 0)
-      ..lineTo(width - topCut, topCut)
-      ..lineTo(width, topCut)
-      ..lineTo(width, height)
-      ..lineTo(width * 0.62, height)
-      ..lineTo(width * 0.52, height - notchDepth)
-      ..lineTo(width * 0.41, height - notchDepth)
-      ..lineTo(width * 0.31, height)
-      ..lineTo(0, height)
-      ..close();
-  }
-
-  @override
-  bool shouldReclip(covariant _CardWindowClipper oldClipper) => false;
-}
-
-class _StripePainter extends CustomPainter {
-  const _StripePainter({required this.color});
-
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = 5.5
-      ..style = PaintingStyle.stroke;
-
-    const spacing = 15.0;
-    for (double x = -size.height; x < size.width; x += spacing) {
-      canvas.drawLine(
-        Offset(x, 0),
-        Offset(x + size.height, size.height),
-        paint,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _StripePainter oldDelegate) =>
-      oldDelegate.color != color;
 }
 
 class _CardPalette {
@@ -316,43 +260,4 @@ class _CardPalette {
       shadow: Color(0xFF9A3D06),
     );
   }
-}
-
-String _teamLabel(CharacterModel character) {
-  final type = character.type.trim();
-  final species = character.species.trim();
-  final fallback = character.status.trim();
-  final raw = type.isNotEmpty
-      ? type
-      : species.isNotEmpty
-      ? species
-      : fallback.isNotEmpty
-      ? fallback
-      : 'Multiverse';
-  return raw.toUpperCase();
-}
-
-String _playerLabel(CharacterModel character) {
-  final label = character.name.trim();
-  if (label.isEmpty) {
-    return 'UNKNOWN';
-  }
-  return label.toUpperCase();
-}
-
-int _starCount(CharacterModel character) {
-  final episodes = character.episode.length;
-  final stars = (episodes / 10).ceil();
-  return stars.clamp(1, 5);
-}
-
-int _badgeId(CharacterModel character) {
-  if (character.id <= 99) {
-    return character.id;
-  }
-  final compact = character.id % 100;
-  if (compact == 0) {
-    return 100;
-  }
-  return compact;
 }
