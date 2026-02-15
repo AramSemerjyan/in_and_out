@@ -59,7 +59,7 @@ class _CharactersListViewState extends State<CharactersListView> {
         }
       },
       child: Padding(
-        padding: const EdgeInsets.all(8.0),
+        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
         child: ListView.separated(
           controller: _scrollController,
           itemCount: widget.characters.length,

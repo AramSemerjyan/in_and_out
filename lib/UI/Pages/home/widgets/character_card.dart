@@ -17,19 +17,6 @@ class CharacterCard extends StatelessWidget {
     this.isFavorite = false,
     this.onFavoriteToggle,
   });
-  String _teamLabel(CharacterModel character) {
-    final type = character.type.trim();
-    final species = character.species.trim();
-    final fallback = character.status.trim();
-    final raw = type.isNotEmpty
-        ? type
-        : species.isNotEmpty
-        ? species
-        : fallback.isNotEmpty
-        ? fallback
-        : 'Multiverse';
-    return raw.toUpperCase();
-  }
 
   String _buildNameLabel(CharacterModel character) {
     final label = character.name.trim();
@@ -118,7 +105,7 @@ class CharacterCard extends StatelessWidget {
               child: SizedBox(
                 width: (constraints.maxWidth / 2) - 20,
                 child: Text(
-                  _teamLabel(character),
+                  character.species.toUpperCase(),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
