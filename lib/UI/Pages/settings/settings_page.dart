@@ -20,27 +20,23 @@ class SettingsPage extends StatelessWidget {
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
-            Row(
-              children: [
-                Radio<ThemeMode>(
-                  value: ThemeMode.system,
-                  groupValue: themeNotifier.themeMode,
-                  onChanged: (mode) => themeNotifier.setThemeMode(mode!),
-                ),
-                const Text('System'),
-                Radio<ThemeMode>(
-                  value: ThemeMode.light,
-                  groupValue: themeNotifier.themeMode,
-                  onChanged: (mode) => themeNotifier.setThemeMode(mode!),
-                ),
-                const Text('Light'),
-                Radio<ThemeMode>(
-                  value: ThemeMode.dark,
-                  groupValue: themeNotifier.themeMode,
-                  onChanged: (mode) => themeNotifier.setThemeMode(mode!),
-                ),
-                const Text('Dark'),
-              ],
+            RadioGroup<ThemeMode>(
+              groupValue: themeNotifier.themeMode,
+              onChanged: (mode) {
+                if (mode != null) {
+                  themeNotifier.setThemeMode(mode);
+                }
+              },
+              child: Row(
+                children: const [
+                  Radio<ThemeMode>(value: ThemeMode.system),
+                  Text('System'),
+                  Radio<ThemeMode>(value: ThemeMode.light),
+                  Text('Light'),
+                  Radio<ThemeMode>(value: ThemeMode.dark),
+                  Text('Dark'),
+                ],
+              ),
             ),
           ],
         ),
