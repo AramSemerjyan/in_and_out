@@ -18,7 +18,7 @@ import 'package:in_and_out_20_min_adventure/services/networking/character_api_se
     as _i280;
 import 'package:in_and_out_20_min_adventure/services/repo/characters_repo.dart'
     as _i152;
-import 'package:in_and_out_20_min_adventure/services/storage/storage_service.dart'
+import 'package:in_and_out_20_min_adventure/services/repo/storage_service.dart'
     as _i529;
 import 'package:in_and_out_20_min_adventure/UI/Pages/favorite/favorite_vm.dart'
     as _i981;

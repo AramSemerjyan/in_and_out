@@ -1,5 +1,5 @@
 import 'package:in_and_out_20_min_adventure/models/character_model.dart';
-import 'package:in_and_out_20_min_adventure/services/storage/storage_service.dart';
+import 'package:in_and_out_20_min_adventure/services/repo/storage_service.dart';
 import 'package:in_and_out_20_min_adventure/utils/app_logger.dart';
 import 'package:injectable/injectable.dart';
 

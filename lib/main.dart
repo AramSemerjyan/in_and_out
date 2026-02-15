@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:in_and_out_20_min_adventure/services/storage/storage_service.dart';
+import 'package:in_and_out_20_min_adventure/services/repo/storage_service.dart';
 import 'package:provider/provider.dart';
 import 'app/theme_notifier.dart';
 
