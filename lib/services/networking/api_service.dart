@@ -19,7 +19,6 @@ class ApiService implements ApiServiceBase {
   ApiService() : _dio = _createDio();
 
   final Dio _dio;
-
   static Dio _createDio() {
     return Dio(
       BaseOptions(

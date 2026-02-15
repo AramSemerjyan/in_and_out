@@ -20,7 +20,9 @@ class HomePageVMImpl extends HomePageVM {
     try {
       loadingState();
       final characters = await _charactersService.getCachedCharacters();
-      successState(characters);
+      if (characters.isNotEmpty) {
+        successState(characters);
+      }
 
       final fetchedCharacters = await _charactersService.refreshCharacters();
       successState(fetchedCharacters);
