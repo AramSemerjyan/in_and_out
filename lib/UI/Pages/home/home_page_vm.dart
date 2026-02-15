@@ -33,13 +33,21 @@ class HomePageVMImpl extends HomePageVM {
 
   @override
   Future<void> refreshCharacters() async {
-    final characters = await _charactersService.refreshCharacters();
-    successState(characters);
+    try {
+      final characters = await _charactersService.refreshCharacters();
+      successState(characters);
+    } catch (e) {
+      errorState(e.toString());
+    }
   }
 
   @override
   Future<void> loadMoreCharacters() async {
-    final moreCharacters = await _charactersService.loadMoreCharacters();
-    successState(moreCharacters);
+    try {
+      final moreCharacters = await _charactersService.loadMoreCharacters();
+      successState(moreCharacters);
+    } catch (e) {
+      errorState(e.toString());
+    }
   }
 }

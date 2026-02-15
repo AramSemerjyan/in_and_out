@@ -22,24 +22,29 @@ class FavoriteVMImpl extends FavoriteVM {
   }
 
   void _init() async {
-    final favoriteCharacters = await _charactersRepo.getFavoriteCharacters();
-    final favoriteCharacterIds = await _charactersRepo
-        .getFavoriteCharacterIds();
-    successState(
-      FavoriteState(
-        favoriteCharacters: _sortCharacters(
-          favoriteCharacters,
-          sortBy: FavoriteSortBy.name,
-          isAscending: true,
+    try {
+      final favoriteCharacters = await _charactersRepo.getFavoriteCharacters();
+      final favoriteCharacterIds = await _charactersRepo
+          .getFavoriteCharacterIds();
+      successState(
+        FavoriteState(
+          favoriteCharacters: _sortCharacters(
+            favoriteCharacters,
+            sortBy: FavoriteSortBy.name,
+            isAscending: true,
+          ),
+          favoriteCharacterIds: favoriteCharacterIds,
         ),
-        favoriteCharacterIds: favoriteCharacterIds,
-      ),
-    );
+      );
+    } catch (e) {
+      errorState(e.toString());
+    }
   }
 
   @override
   Future<void> addFavoriteCharacterId(int id) async {
-    await _charactersRepo.saveFavoriteCharacterId(id);
+    try {
+          await _charactersRepo.saveFavoriteCharacterId(id);
     final updatedIds = Set<int>.from(state.data?.favoriteCharacterIds ?? {})
       ..add(id);
     final favoriteCharacters = await _charactersRepo.getFavoriteCharacters();
@@ -55,11 +60,15 @@ class FavoriteVMImpl extends FavoriteVM {
         ),
       ),
     );
+    } catch (e) {
+      errorState(e.toString());
+    }
   }
 
   @override
   Future<void> removeFavoriteCharacterId(int id) async {
-    await _charactersRepo.removeFavoriteCharacterId(id);
+    try {
+          await _charactersRepo.removeFavoriteCharacterId(id);
     final updatedIds = Set<int>.from(state.data?.favoriteCharacterIds ?? {})
       ..remove(id);
     final sortBy = state.data?.sortBy ?? FavoriteSortBy.name;
@@ -77,6 +86,9 @@ class FavoriteVMImpl extends FavoriteVM {
         ),
       ),
     );
+    } catch (e) {
+      errorState(e.toString());
+    }
   }
 
   @override

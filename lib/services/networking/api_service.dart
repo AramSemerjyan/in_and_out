@@ -71,9 +71,8 @@ class ApiService implements ApiServiceBase {
       return await request();
     } catch (error) {
       AppLogger.error(
-        'API request error: $error',
-        title: 'API Error',
-        parameters: <String, Object?>{'error': error.toString()},
+        error,
+        title: 'APIService: _runRequest',
       );
       rethrow;
     }

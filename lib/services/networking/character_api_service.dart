@@ -36,7 +36,7 @@ class CharacterAPIServiceImpl implements CharacterAPIService {
     } catch (e) {
       AppLogger.error(  
         e,
-        title: 'CharacterAPIService: Error refreshing characters',
+        title: 'CharacterAPIService: refreshCharacters',
       );
       rethrow;
     }
@@ -67,7 +67,7 @@ class CharacterAPIServiceImpl implements CharacterAPIService {
     } catch (e) {
       AppLogger.error(  
         e,
-        title: 'CharacterAPIService: Error loading more characters',
+        title: 'CharacterAPIService: loadMore',
       );
       rethrow;
     }
