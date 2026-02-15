@@ -1,13 +1,10 @@
 import 'dart:developer';
 
 import 'package:flutter/foundation.dart';
+import 'app_logger_terminal_width_stub.dart'
+    if (dart.library.io) 'app_logger_terminal_width_io.dart';
 
-enum _LogType {
-  debug,
-  success,
-  warning,
-  error,
-}
+enum _LogType { debug, success, warning, error }
 
 extension _LogTypeExt on _LogType {
   String get title {
@@ -50,7 +47,7 @@ class AppLogger {
   static void error(
     Object? object, {
     String? title,
-    String? type,
+    StackTrace? stackTrace,
     Map<String, Object?>? parameters,
   }) {
     _print(object, _LogType.error, title ?? 'ERROR');

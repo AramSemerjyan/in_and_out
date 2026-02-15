@@ -3,6 +3,8 @@ import 'package:in_and_out_20_min_adventure/services/networking/character_api_se
 import 'package:in_and_out_20_min_adventure/services/repo/characters_repo.dart';
 import 'package:injectable/injectable.dart';
 
+import '../../utils/app_logger.dart';
+
 abstract class CharactersService {
   Future<List<CharacterModel>> getCachedCharacters();
 
@@ -19,26 +21,52 @@ class CharactersServiceImpl implements CharactersService {
 
   @override
   Future<List<CharacterModel>> refreshCharacters() async {
-    final response = await _charactersAPIService.refreshCharacters();
+    try {
+      final response = await _charactersAPIService.refreshCharacters();
 
-    if (response.results.isNotEmpty) {
-      _charactersRepo.saveCharacters(characters: response.results);
+      if (response.results.isNotEmpty) {
+        await _charactersRepo.saveCharacters(characters: response.results);
+      }
+
+      return response.results;
+    } catch (e) {
+      AppLogger.error(
+        e,
+        title: 'CharactersService: Error refreshing characters',
+      );
+      rethrow;
     }
-
-    return response.results;
   }
 
   @override
   Future<List<CharacterModel>> getCachedCharacters() {
-    return _charactersRepo.getCharacters();
+    try {
+      return _charactersRepo.getCharacters();
+    } catch (e) {
+      AppLogger.error(
+        e,
+        title: 'CharactersService: Error getting cached characters',
+      );
+      rethrow;
+    }
   }
 
   @override
   Future<List<CharacterModel>> loadMoreCharacters() async {
-    final result = await _charactersAPIService.loadMore();
-    if (result.results.isNotEmpty) {
-      _charactersRepo.saveCharacters(characters: result.results);
+    try {
+      final response = await _charactersAPIService.loadMore();
+
+      if (response.results.isNotEmpty) {
+        await _charactersRepo.saveCharacters(characters: response.results);
+      }
+
+      return response.results;
+    } catch (e) {
+      AppLogger.error(
+        e,
+        title: 'CharactersService: Error loading more characters',
+      );
+      rethrow;
     }
-    return result.results;
   }
 }

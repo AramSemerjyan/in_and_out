@@ -1,3 +1,4 @@
+import 'package:in_and_out_20_min_adventure/utils/app_logger.dart';
 import 'package:injectable/injectable.dart';
 
 import '../../models/character_model.dart';
@@ -20,7 +21,8 @@ class CharacterAPIServiceImpl implements CharacterAPIService {
 
   @override
   Future<ResultPage<CharacterModel>> refreshCharacters() async {
-    final response = await _apiService.get<Map<String, dynamic>>(
+    try {
+          final response = await _apiService.get<Map<String, dynamic>>(
       Endpints.character.path,
       queryParameters: <String, dynamic>{'page': 1},
     );
@@ -31,11 +33,19 @@ class CharacterAPIServiceImpl implements CharacterAPIService {
     );
 
     return _cachedResult;
+    } catch (e) {
+      AppLogger.error(  
+        e,
+        title: 'CharacterAPIService: Error refreshing characters',
+      );
+      rethrow;
+    }
   }
 
   @override
   Future<ResultPage<CharacterModel>> loadMore() async {
-    if (_cachedResult.info.canLoadMore) {
+    try {
+          if (_cachedResult.info.canLoadMore) {
       final page = _cachedResult.info.currentPage + 1;
       final response = await _apiService.get<Map<String, dynamic>>(
         Endpints.character.path,
@@ -54,5 +64,12 @@ class CharacterAPIServiceImpl implements CharacterAPIService {
       );
     }
     return _cachedResult;
+    } catch (e) {
+      AppLogger.error(  
+        e,
+        title: 'CharacterAPIService: Error loading more characters',
+      );
+      rethrow;
+    }
   }
 }
