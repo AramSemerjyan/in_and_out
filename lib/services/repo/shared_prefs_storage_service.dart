@@ -10,13 +10,11 @@ abstract class SharedPrefsStorageBase {
 
 @Singleton(as: SharedPrefsStorageBase)
 class SharedPrefsStorage implements SharedPrefsStorageBase {
-
-
   @override
   Future<String?> getString(String key) async {
     try {
-          final prefs = await SharedPreferences.getInstance();
-    return prefs.getString(key);
+      final prefs = await SharedPreferences.getInstance();
+      return prefs.getString(key);
     } catch (e) {
       AppLogger.error(e, title: 'SharedPrefsStorage: getString');
       rethrow;

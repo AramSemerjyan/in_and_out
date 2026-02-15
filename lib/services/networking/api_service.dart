@@ -21,24 +21,27 @@ class ApiService implements ApiServiceBase {
   final Dio _dio;
   static Dio _createDio() {
     return Dio(
-      BaseOptions(
-        baseUrl: AppConfiguration.baseUrl,
-        connectTimeout: const Duration(seconds: 30),
-        sendTimeout: const Duration(seconds: 30),
-        receiveTimeout: const Duration(seconds: 30),
-        responseType: ResponseType.json,
-        headers: <String, dynamic>{
-          Headers.contentTypeHeader: Headers.jsonContentType,
-          Headers.acceptHeader: Headers.jsonContentType,
-        },
-      ),
-    )..interceptors.add(LogInterceptor(
-        request: true,
-        requestBody: true,
-        responseBody: false,
-        responseHeader: false,
-        requestHeader: false,
-      ));
+        BaseOptions(
+          baseUrl: AppConfiguration.baseUrl,
+          connectTimeout: const Duration(seconds: 30),
+          sendTimeout: const Duration(seconds: 30),
+          receiveTimeout: const Duration(seconds: 30),
+          responseType: ResponseType.json,
+          headers: <String, dynamic>{
+            Headers.contentTypeHeader: Headers.jsonContentType,
+            Headers.acceptHeader: Headers.jsonContentType,
+          },
+        ),
+      )
+      ..interceptors.add(
+        LogInterceptor(
+          request: true,
+          requestBody: true,
+          responseBody: false,
+          responseHeader: false,
+          requestHeader: false,
+        ),
+      );
   }
 
   @override
@@ -70,10 +73,7 @@ class ApiService implements ApiServiceBase {
       );
       return await request();
     } catch (error) {
-      AppLogger.error(
-        error,
-        title: 'APIService: _runRequest',
-      );
+      AppLogger.error(error, title: 'APIService: _runRequest');
       rethrow;
     }
   }

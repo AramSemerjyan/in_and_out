@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:in_and_out_20_min_adventure/UI/Pages/home/widgets/character_status_badge.dart';
+import 'package:in_and_out_20_min_adventure/l10n/generated/app_localizations.dart';
 import 'package:in_and_out_20_min_adventure/utils/app_colors.dart';
 import 'package:in_and_out_20_min_adventure/utils/app_styles.dart';
 
@@ -21,10 +22,10 @@ class CharacterCard extends StatelessWidget {
     this.onFavoriteToggle,
   });
 
-  String _buildNameLabel(CharacterModel character) {
+  String _buildNameLabel(AppLocalizations l10n) {
     final label = character.name.trim();
     if (label.isEmpty) {
-      return 'UNKNOWN';
+      return l10n.nameUnknown;
     }
     return label.toUpperCase();
   }
@@ -127,6 +128,8 @@ class CharacterCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return AspectRatio(
       aspectRatio: 0.70,
       child: DecoratedBox(
@@ -149,7 +152,7 @@ class CharacterCard extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      _buildNameLabel(character),
+                      _buildNameLabel(l10n),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppStyles.characterCardMetaStrong,
@@ -163,8 +166,8 @@ class CharacterCard extends StatelessWidget {
                 ],
               ),
               Expanded(child: _buildPictureStack()),
-              _buildInfoText('Origin: ${character.origin.name}'),
-              _buildInfoText('Location: ${character.location.name}'),
+              _buildInfoText(l10n.originLabel(character.origin.name)),
+              _buildInfoText(l10n.locationLabel(character.location.name)),
             ],
           ),
         ),

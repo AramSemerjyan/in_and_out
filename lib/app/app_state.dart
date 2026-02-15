@@ -4,21 +4,13 @@ class AppState<T> {
   final LoadingState loadingState;
   final T? data;
 
-  AppState({
-    required this.loadingState,
-    this.data,
-  });
+  AppState({required this.loadingState, this.data});
 
   factory AppState.idle() {
-    return AppState(
-      loadingState: LoadingState.idle,
-    );
+    return AppState(loadingState: LoadingState.idle);
   }
 
-  AppState<T> copy({
-    LoadingState? loadingState,
-    T? data,
-  }) {
+  AppState<T> copy({LoadingState? loadingState, T? data}) {
     return AppState(
       loadingState: loadingState ?? this.loadingState,
       data: data ?? this.data,

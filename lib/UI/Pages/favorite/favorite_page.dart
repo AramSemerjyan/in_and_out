@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:in_and_out_20_min_adventure/l10n/generated/app_localizations.dart';
 import 'package:provider/provider.dart';
 
 import '../home/widgets/characters_list_view.dart';
@@ -19,26 +20,28 @@ class FavoritePage extends StatefulWidget {
 class _FavoritePageState extends State<FavoritePage> {
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Favorites'),
+        title: Text(l10n.favoritesTitle),
         actions: [
           PopupMenuButton<FavoriteSortBy>(
             initialValue:
                 context.read<FavoriteVM>().state.data?.sortBy ??
                 FavoriteSortBy.name,
-            tooltip: 'Sort by',
+            tooltip: l10n.sortByTooltip,
             onSelected: (value) {
               context.read<FavoriteVM>().setSortBy(value);
             },
-            itemBuilder: (context) => const [
+            itemBuilder: (context) => [
               PopupMenuItem(
                 value: FavoriteSortBy.name,
-                child: Text('Sort by name'),
+                child: Text(l10n.sortByName),
               ),
               PopupMenuItem(
                 value: FavoriteSortBy.status,
-                child: Text('Sort by status'),
+                child: Text(l10n.sortByStatus),
               ),
             ],
           ),
@@ -46,7 +49,7 @@ class _FavoritePageState extends State<FavoritePage> {
             builder: (_, vm, _) {
               final isAscending = vm.state.data?.isAscending ?? true;
               return IconButton(
-                tooltip: isAscending ? 'Ascending' : 'Descending',
+                tooltip: isAscending ? l10n.sortAscending : l10n.sortDescending,
                 onPressed: vm.toggleSortOrder,
                 icon: Icon(
                   isAscending

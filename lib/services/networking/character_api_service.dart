@@ -22,22 +22,20 @@ class CharacterAPIServiceImpl implements CharacterAPIService {
   @override
   Future<ResultPage<CharacterModel>> refreshCharacters() async {
     try {
-          final response = await _apiService.get<Map<String, dynamic>>(
-      Endpints.character.path,
-      queryParameters: <String, dynamic>{'page': 1},
-    );
-
-    _cachedResult = ResultPage<CharacterModel>.fromJson(
-      response.data ?? {},
-      (json) => CharacterModel.fromJson(Map<String, dynamic>.from(json as Map)),
-    );
-
-    return _cachedResult;
-    } catch (e) {
-      AppLogger.error(  
-        e,
-        title: 'CharacterAPIService: refreshCharacters',
+      final response = await _apiService.get<Map<String, dynamic>>(
+        Endpints.character.path,
+        queryParameters: <String, dynamic>{'page': 1},
       );
+
+      _cachedResult = ResultPage<CharacterModel>.fromJson(
+        response.data ?? {},
+        (json) =>
+            CharacterModel.fromJson(Map<String, dynamic>.from(json as Map)),
+      );
+
+      return _cachedResult;
+    } catch (e) {
+      AppLogger.error(e, title: 'CharacterAPIService: refreshCharacters');
       rethrow;
     }
   }
@@ -45,30 +43,27 @@ class CharacterAPIServiceImpl implements CharacterAPIService {
   @override
   Future<ResultPage<CharacterModel>> loadMore() async {
     try {
-          if (_cachedResult.info.canLoadMore) {
-      final page = _cachedResult.info.currentPage + 1;
-      final response = await _apiService.get<Map<String, dynamic>>(
-        Endpints.character.path,
-        queryParameters: <String, dynamic>{'page': page},
-      );
+      if (_cachedResult.info.canLoadMore) {
+        final page = _cachedResult.info.currentPage + 1;
+        final response = await _apiService.get<Map<String, dynamic>>(
+          Endpints.character.path,
+          queryParameters: <String, dynamic>{'page': page},
+        );
 
-      final responsePage = ResultPage<CharacterModel>.fromJson(
-        response.data ?? {},
-        (json) =>
-            CharacterModel.fromJson(Map<String, dynamic>.from(json as Map)),
-      );
+        final responsePage = ResultPage<CharacterModel>.fromJson(
+          response.data ?? {},
+          (json) =>
+              CharacterModel.fromJson(Map<String, dynamic>.from(json as Map)),
+        );
 
-      _cachedResult = _cachedResult.copy(
-        info: _cachedResult.info.copy(currentPage: page),
-        results: _cachedResult.results + responsePage.results,
-      );
-    }
-    return _cachedResult;
+        _cachedResult = _cachedResult.copy(
+          info: _cachedResult.info.copy(currentPage: page),
+          results: _cachedResult.results + responsePage.results,
+        );
+      }
+      return _cachedResult;
     } catch (e) {
-      AppLogger.error(  
-        e,
-        title: 'CharacterAPIService: loadMore',
-      );
+      AppLogger.error(e, title: 'CharacterAPIService: loadMore');
       rethrow;
     }
   }

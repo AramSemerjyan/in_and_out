@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:in_and_out_20_min_adventure/DI/di.dart';
+import 'package:in_and_out_20_min_adventure/l10n/generated/app_localizations.dart';
 import 'package:in_and_out_20_min_adventure/utils/app_colors.dart';
 import 'package:provider/provider.dart';
 
@@ -36,6 +37,8 @@ class _AppNavBarState extends State<AppNavBar> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
       body: MultiProvider(
         providers: [
@@ -50,15 +53,18 @@ class _AppNavBarState extends State<AppNavBar> {
         selectedItemColor: AppColors.grey,
         unselectedItemColor: AppColors.grey,
         type: BottomNavigationBarType.fixed,
-        items: const [
+        items: [
           BottomNavigationBarItem(
-            icon: Icon(Icons.favorite),
-            label: 'Favorite',
+            icon: const Icon(Icons.favorite),
+            label: l10n.navFavorite,
           ),
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(
-            icon: Icon(Icons.settings),
-            label: 'Settings',
+            icon: const Icon(Icons.home),
+            label: l10n.navHome,
+          ),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.settings),
+            label: l10n.navSettings,
           ),
         ],
       ),

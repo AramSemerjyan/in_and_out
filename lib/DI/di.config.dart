@@ -10,6 +10,7 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:get_it/get_it.dart' as _i174;
+import 'package:in_and_out_20_min_adventure/app/locale_notifier.dart' as _i283;
 import 'package:in_and_out_20_min_adventure/app/theme_notifier.dart' as _i452;
 import 'package:in_and_out_20_min_adventure/services/characters/characters_service.dart'
     as _i664;
@@ -52,6 +53,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i1054.AppConfigPrefsService>(
       () =>
           _i1054.AppConfigPrefsServiceImpl(gh<_i263.SharedPrefsStorageBase>()),
+    );
+    gh.factory<_i283.LocaleNotifier>(
+      () => _i283.LocaleNotifier(gh<_i1054.AppConfigPrefsService>()),
     );
     gh.factory<_i452.ThemeNotifier>(
       () => _i452.ThemeNotifier(gh<_i1054.AppConfigPrefsService>()),

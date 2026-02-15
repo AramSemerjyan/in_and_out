@@ -8,6 +8,8 @@ import '../../utils/app_logger.dart';
 abstract class AppConfigPrefsService {
   Future<void> setSelectedThemeMode(ThemeMode mode);
   Future<ThemeMode> getSelectedThemeMode();
+  Future<void> setSelectedLanguageCode(String languageCode);
+  Future<String> getSelectedLanguageCode();
 }
 
 @Injectable(as: AppConfigPrefsService)
@@ -39,6 +41,41 @@ class AppConfigPrefsServiceImpl implements AppConfigPrefsService {
     } catch (e) {
       AppLogger.error(e, title: 'AppConfigPrefsService: setSelectedThemeMode');
       rethrow;
+    }
+  }
+
+  @override
+  Future<void> setSelectedLanguageCode(String languageCode) {
+    try {
+      return _sharedPrefsStorageBase.setString(
+        SharedPrefKeys.languageCodePreferenceKey,
+        languageCode,
+      );
+    } catch (e) {
+      AppLogger.error(
+        e,
+        title: 'AppConfigPrefsService: setSelectedLanguageCode',
+      );
+      rethrow;
+    }
+  }
+
+  @override
+  Future<String> getSelectedLanguageCode() async {
+    try {
+      final languageCode = await _sharedPrefsStorageBase.getString(
+        SharedPrefKeys.languageCodePreferenceKey,
+      );
+      if (languageCode == null || languageCode.isEmpty) {
+        return 'en';
+      }
+      return languageCode;
+    } catch (e) {
+      AppLogger.error(
+        e,
+        title: 'AppConfigPrefsService: getSelectedLanguageCode',
+      );
+      return 'en';
     }
   }
 

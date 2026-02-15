@@ -51,11 +51,7 @@ class AppLogger {
     _print(object, _LogType.error, title ?? 'ERROR');
   }
 
-  static void _print(
-    Object? object,
-    _LogType type,
-    String? title,
-  ) {
+  static void _print(Object? object, _LogType type, String? title) {
     if (kDebugMode) {
       String separator = '=================';
 

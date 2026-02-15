@@ -44,22 +44,22 @@ class FavoriteVMImpl extends FavoriteVM {
   @override
   Future<void> addFavoriteCharacterId(int id) async {
     try {
-          await _charactersRepo.saveFavoriteCharacterId(id);
-    final updatedIds = Set<int>.from(state.data?.favoriteCharacterIds ?? {})
-      ..add(id);
-    final favoriteCharacters = await _charactersRepo.getFavoriteCharacters();
-    final sortBy = state.data?.sortBy ?? FavoriteSortBy.name;
-    final isAscending = state.data?.isAscending ?? true;
-    successState(
-      state.data?.copyWith(
-        favoriteCharacterIds: updatedIds,
-        favoriteCharacters: _sortCharacters(
-          favoriteCharacters,
-          sortBy: sortBy,
-          isAscending: isAscending,
+      await _charactersRepo.saveFavoriteCharacterId(id);
+      final updatedIds = Set<int>.from(state.data?.favoriteCharacterIds ?? {})
+        ..add(id);
+      final favoriteCharacters = await _charactersRepo.getFavoriteCharacters();
+      final sortBy = state.data?.sortBy ?? FavoriteSortBy.name;
+      final isAscending = state.data?.isAscending ?? true;
+      successState(
+        state.data?.copyWith(
+          favoriteCharacterIds: updatedIds,
+          favoriteCharacters: _sortCharacters(
+            favoriteCharacters,
+            sortBy: sortBy,
+            isAscending: isAscending,
+          ),
         ),
-      ),
-    );
+      );
     } catch (e) {
       errorState(e.toString());
     }
@@ -68,24 +68,24 @@ class FavoriteVMImpl extends FavoriteVM {
   @override
   Future<void> removeFavoriteCharacterId(int id) async {
     try {
-          await _charactersRepo.removeFavoriteCharacterId(id);
-    final updatedIds = Set<int>.from(state.data?.favoriteCharacterIds ?? {})
-      ..remove(id);
-    final sortBy = state.data?.sortBy ?? FavoriteSortBy.name;
-    final isAscending = state.data?.isAscending ?? true;
-    successState(
-      state.data?.copyWith(
-        favoriteCharacterIds: updatedIds,
-        favoriteCharacters: _sortCharacters(
-          state.data?.favoriteCharacters
-                  .where((character) => updatedIds.contains(character.id))
-                  .toList() ??
-              [],
-          sortBy: sortBy,
-          isAscending: isAscending,
+      await _charactersRepo.removeFavoriteCharacterId(id);
+      final updatedIds = Set<int>.from(state.data?.favoriteCharacterIds ?? {})
+        ..remove(id);
+      final sortBy = state.data?.sortBy ?? FavoriteSortBy.name;
+      final isAscending = state.data?.isAscending ?? true;
+      successState(
+        state.data?.copyWith(
+          favoriteCharacterIds: updatedIds,
+          favoriteCharacters: _sortCharacters(
+            state.data?.favoriteCharacters
+                    .where((character) => updatedIds.contains(character.id))
+                    .toList() ??
+                [],
+            sortBy: sortBy,
+            isAscending: isAscending,
+          ),
         ),
-      ),
-    );
+      );
     } catch (e) {
       errorState(e.toString());
     }
