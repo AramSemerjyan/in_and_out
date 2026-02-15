@@ -1,6 +1,6 @@
-import 'package:in_and_out_20_min_adventure/services/repo/characters_repo.dart';
 import 'package:injectable/injectable.dart';
 
+import '../../../services/repo/characters_repo.dart';
 import '../../../app/app_notifier.dart';
 import 'favorite_state.dart';
 
