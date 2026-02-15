@@ -1,16 +1,55 @@
-# in_and_out_20_min_adventure
+# In and Out: 20-Minute Adventure
 
-A new Flutter project.
+## Project Overview
+This is a Flutter app based on the Rick and Morty API.  
+It displays a list of characters, supports favorites, sorting on the favorites page, theme switching (light/dark/system), and app localization (English/Russian).  
+State management is implemented with `provider`, dependency injection with `get_it` + `injectable`, local storage with `sqflite` and `shared_preferences`.
 
-## Getting Started
+## Build and Run
+1. Open the project directory:
+```bash
+cd in_and_out_20_min_adventure
+```
 
-This project is a starting point for a Flutter application.
+2. Install dependencies:
+```bash
+flutter pub get
+```
 
-A few resources to get you started if this is your first Flutter project:
+3. Generate source files (DI and JSON serialization):
+```bash
+dart run build_runner build --delete-conflicting-outputs
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+4. Generate localization files (if ARB files changed):
+```bash
+flutter gen-l10n
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+5. Run the app:
+```bash
+flutter run
+```
+
+## Flutter and Dependency Versions
+
+### Flutter SDK
+- Flutter: `3.38.2` (stable)
+- Dart: `3.10.0`
+- DevTools: `2.51.1`
+
+### Main Dependencies (`pubspec.yaml`)
+- `dio: ^5.0.0`
+- `json_annotation: ^4.10.0`
+- `sqflite: ^2.0.0+4`
+- `shared_preferences: ^2.5.3`
+- `get_it: ^8.0.3`
+- `injectable: ^2.3.2`
+- `provider: ^6.1.5+1`
+- `cupertino_icons: ^1.0.8`
+
+### Dev Dependencies
+- `build_runner: ^2.4.13`
+- `injectable_generator: ^2.6.2`
+- `json_serializable: ^6.8.0`
+- `flutter_lints: ^6.0.0`
