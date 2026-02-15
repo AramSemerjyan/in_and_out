@@ -6,6 +6,7 @@ import '../../common/empty_data_view.dart';
 import '../../../app/loading_state.dart';
 import '../../common/error_view.dart';
 import '../../common/loader_view.dart';
+import 'favorite_state.dart';
 import 'favorite_vm.dart';
 
 class FavoritePage extends StatefulWidget {
@@ -19,7 +20,44 @@ class _FavoritePageState extends State<FavoritePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Favorites')),
+      appBar: AppBar(
+        title: const Text('Favorites'),
+        actions: [
+          PopupMenuButton<FavoriteSortBy>(
+            initialValue:
+                context.read<FavoriteVM>().state.data?.sortBy ??
+                FavoriteSortBy.name,
+            tooltip: 'Sort by',
+            onSelected: (value) {
+              context.read<FavoriteVM>().setSortBy(value);
+            },
+            itemBuilder: (context) => const [
+              PopupMenuItem(
+                value: FavoriteSortBy.name,
+                child: Text('Sort by name'),
+              ),
+              PopupMenuItem(
+                value: FavoriteSortBy.status,
+                child: Text('Sort by status'),
+              ),
+            ],
+          ),
+          Consumer<FavoriteVM>(
+            builder: (_, vm, _) {
+              final isAscending = vm.state.data?.isAscending ?? true;
+              return IconButton(
+                tooltip: isAscending ? 'Ascending' : 'Descending',
+                onPressed: vm.toggleSortOrder,
+                icon: Icon(
+                  isAscending
+                      ? Icons.arrow_upward_rounded
+                      : Icons.arrow_downward_rounded,
+                ),
+              );
+            },
+          ),
+        ],
+      ),
       body: Consumer<FavoriteVM>(
         builder: (_, vm, _) {
           if (vm.state.loadingState == LoadingState.loading) {
@@ -30,9 +68,8 @@ class _FavoritePageState extends State<FavoritePage> {
             if (vm.state.data!.favoriteCharacters.isEmpty) {
               return const EmptyDataView();
             }
-
             return CharactersListView(
-              characters: vm.state.data?.favoriteCharacters ?? [],
+              characters: vm.state.data!.favoriteCharacters,
             );
           } else {
             return const EmptyDataView();
