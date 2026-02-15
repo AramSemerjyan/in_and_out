@@ -21,7 +21,7 @@ class FavoriteVMImpl extends FavoriteVM {
   void _init() async {
     successState(
       FavoriteState(
-        favoriteCharacters: [],
+        favoriteCharacters: await _charactersRepo.getFavoriteCharacters(),
         favoriteCharacterIds: await _charactersRepo.getFavoriteCharacterIds(),
       ),
     );
@@ -32,14 +32,11 @@ class FavoriteVMImpl extends FavoriteVM {
     await _charactersRepo.saveFavoriteCharacterId(id);
     final updatedIds = Set<int>.from(state.data?.favoriteCharacterIds ?? {})
       ..add(id);
+    final favoriteCharacters = await _charactersRepo.getFavoriteCharacters();
     successState(
       state.data?.copyWith(
         favoriteCharacterIds: updatedIds,
-        favoriteCharacters:
-            state.data?.favoriteCharacters
-                .where((character) => updatedIds.contains(character.id))
-                .toList() ??
-            [],
+        favoriteCharacters: favoriteCharacters,
       ),
     );
   }
