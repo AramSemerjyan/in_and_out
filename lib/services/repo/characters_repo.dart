@@ -34,12 +34,13 @@ class CharactersRepoImpl implements CharactersRepo {
 
   @override
   Future<List<CharacterModel>> getCharacters() async {
-     try {
-          final rows = await _storageServiceBase.get(TableName.character);
-    return rows.map((row) => CharacterModel.fromJson(row)).toList();
-     } catch (e) {
+    try {
+      final rows = await _storageServiceBase.get(TableName.character);
+      return rows.map((row) => CharacterModel.fromJson(row)).toList();
+    } catch (e) {
       AppLogger.error(e, title: 'CharactersRepo: Error getCharacters');
       rethrow;
+    }
   }
 
   @override
