@@ -1,8 +1,6 @@
 import 'dart:developer';
 
 import 'package:flutter/foundation.dart';
-import 'app_logger_terminal_width_stub.dart'
-    if (dart.library.io) 'app_logger_terminal_width_io.dart';
 
 enum _LogType { debug, success, warning, error }
 
