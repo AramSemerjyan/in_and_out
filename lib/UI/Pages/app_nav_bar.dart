@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:in_and_out_20_min_adventure/DI/di.dart';
+import 'package:in_and_out_20_min_adventure/utils/app_colors.dart';
 import 'package:provider/provider.dart';
 
 import 'favorite/favorite_page.dart';
@@ -41,13 +42,13 @@ class _AppNavBarState extends State<AppNavBar> {
           ChangeNotifierProvider(create: (_) => getIt.get<FavoriteVM>()),
           ChangeNotifierProvider(create: (_) => getIt.get<HomePageVM>()),
         ],
-        child: IndexedStack(index: _selectedIndex, children: _pages)
-        ),
+        child: IndexedStack(index: _selectedIndex, children: _pages),
+      ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
         onTap: _onItemTapped,
-        selectedItemColor: Colors.grey,
-        unselectedItemColor: Colors.grey,
+        selectedItemColor: AppColors.grey,
+        unselectedItemColor: AppColors.grey,
         type: BottomNavigationBarType.fixed,
         items: const [
           BottomNavigationBarItem(

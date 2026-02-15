@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:in_and_out_20_min_adventure/UI/Pages/app_nav_bar.dart';
+import 'package:in_and_out_20_min_adventure/utils/app_colors.dart';
 
 import 'package:provider/provider.dart';
 import 'theme_notifier.dart';
@@ -15,40 +16,40 @@ class _AppState extends State<App> {
   ThemeData _buildLightTheme() {
     final colorScheme =
         ColorScheme.fromSeed(
-          seedColor: const Color(0xFF3B5CAD),
+          seedColor: AppColors.lightThemeSeed,
           brightness: Brightness.light,
         ).copyWith(
-          primary: const Color(0xFF3458AD),
-          secondary: const Color(0xFF4E6EB8),
-          surface: const Color(0xFFF1F4FA),
-          onSurface: const Color(0xFF171F34),
+          primary: AppColors.lightPrimary,
+          secondary: AppColors.lightSecondary,
+          surface: AppColors.lightSurface,
+          onSurface: AppColors.lightOnSurface,
         );
 
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: const Color(0xFFe1eaef),
-      highlightColor: Colors.transparent,
-      splashColor: Colors.transparent,
+      scaffoldBackgroundColor: AppColors.lightScaffoldBackground,
+      highlightColor: AppColors.transparent,
+      splashColor: AppColors.transparent,
       appBarTheme: AppBarTheme(
-        backgroundColor: const Color(0xFFE1EAFF),
+        backgroundColor: AppColors.lightAppBarBackground,
         foregroundColor: colorScheme.onSurface,
-        surfaceTintColor: Colors.transparent,
+        surfaceTintColor: AppColors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
       ),
       cardTheme: CardThemeData(
-        color: const Color(0xFFF7F9FD),
+        color: AppColors.lightCardBackground,
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: Color(0xFFCCD5E8)),
+          side: const BorderSide(color: AppColors.lightCardBorder),
         ),
       ),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
-        backgroundColor: const Color(0xFFE1EAFF),
+        backgroundColor: AppColors.lightAppBarBackground,
         selectedItemColor: colorScheme.primary,
-        unselectedItemColor: const Color(0xFF667395),
+        unselectedItemColor: AppColors.lightNavUnselected,
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
@@ -59,61 +60,61 @@ class _AppState extends State<App> {
           ),
         ),
       ),
-      dividerColor: const Color(0xFFC8D1E4),
+      dividerColor: AppColors.lightDivider,
     );
   }
 
   ThemeData _buildDarkTheme() {
     final colorScheme =
         ColorScheme.fromSeed(
-          seedColor: const Color(0xFF59CBFF),
+          seedColor: AppColors.darkThemeSeed,
           brightness: Brightness.dark,
         ).copyWith(
-          primary: const Color(0xFF69D2FF),
-          secondary: const Color(0xFF86DFFF),
-          tertiary: const Color(0xFFFFB86B),
-          surface: const Color(0xFF1A2339),
-          onSurface: const Color(0xFFE6EEFF),
+          primary: AppColors.darkPrimary,
+          secondary: AppColors.darkSecondary,
+          tertiary: AppColors.darkTertiary,
+          surface: AppColors.darkSurface,
+          onSurface: AppColors.darkOnSurface,
         );
 
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: const Color(0xFF0E1424),
-      highlightColor: Colors.transparent,
-      splashColor: Colors.transparent,
+      scaffoldBackgroundColor: AppColors.darkScaffoldBackground,
+      highlightColor: AppColors.transparent,
+      splashColor: AppColors.transparent,
       appBarTheme: AppBarTheme(
-        backgroundColor: const Color(0xFF151F36),
+        backgroundColor: AppColors.darkAppBarBackground,
         foregroundColor: colorScheme.onSurface,
-        surfaceTintColor: Colors.transparent,
+        surfaceTintColor: AppColors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
       ),
       cardTheme: CardThemeData(
-        color: const Color(0xFF1B2742),
+        color: AppColors.darkCardBackground,
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
           side: BorderSide(
-            color: const Color(0xFF5B77C2).withValues(alpha: 0.4),
+            color: AppColors.darkCardBorder.withValues(alpha: 0.4),
           ),
         ),
       ),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
-        backgroundColor: const Color(0xFF111A2E),
+        backgroundColor: AppColors.darkNavBackground,
         selectedItemColor: colorScheme.primary,
-        unselectedItemColor: const Color(0xFF9FB0DC),
+        unselectedItemColor: AppColors.darkNavUnselected,
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF2A4FA8),
-          foregroundColor: Colors.white,
+          backgroundColor: AppColors.darkButtonBackground,
+          foregroundColor: AppColors.white,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
         ),
       ),
-      dividerColor: const Color(0xFF2A3656),
+      dividerColor: AppColors.darkDivider,
     );
   }
 

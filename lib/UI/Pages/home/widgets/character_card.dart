@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:in_and_out_20_min_adventure/UI/Pages/home/widgets/character_status_badge.dart';
+import 'package:in_and_out_20_min_adventure/utils/app_colors.dart';
 import 'package:in_and_out_20_min_adventure/utils/app_styles.dart';
 
 import '../../../../models/character_model.dart';
@@ -34,7 +35,7 @@ class CharacterCard extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: <Widget>[
-          const ColoredBox(color: Colors.white),
+          const ColoredBox(color: AppColors.white),
           Image.network(
             character.image,
             fit: BoxFit.cover,
@@ -50,7 +51,7 @@ class CharacterCard extends StatelessWidget {
               );
             },
             errorBuilder: (_, _, _) => ColoredBox(
-              color: Colors.white,
+              color: AppColors.white,
               child: Icon(Icons.person, size: 52, color: palette.frameStart),
             ),
           ),
@@ -65,7 +66,7 @@ class CharacterCard extends StatelessWidget {
                 shape: BoxShape.circle,
                 color: palette.badge,
                 border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.88),
+                  color: AppColors.white.withValues(alpha: 0.88),
                   width: 1.6,
                 ),
               ),
@@ -190,36 +191,36 @@ class _CardPalette {
 
     if (status == 'dead') {
       return const _CardPalette(
-        frameStart: Color(0xFFFF6A6E),
-        frameEnd: Color(0xFFFF3F43),
-        frameBorder: Color(0xFFFF9699),
-        badge: Color(0xFFE93A40),
+        frameStart: AppColors.characterDeadFrameStart,
+        frameEnd: AppColors.characterDeadFrameEnd,
+        frameBorder: AppColors.characterDeadFrameBorder,
+        badge: AppColors.characterDeadBadge,
       );
     }
 
     if (status == 'unknown') {
       return const _CardPalette(
-        frameStart: Color(0xFF3A65D8),
-        frameEnd: Color(0xFF2748B8),
-        frameBorder: Color(0xFF7FA1FF),
-        badge: Color(0xFF2E4DBD),
+        frameStart: AppColors.characterUnknownFrameStart,
+        frameEnd: AppColors.characterUnknownFrameEnd,
+        frameBorder: AppColors.characterUnknownFrameBorder,
+        badge: AppColors.characterUnknownBadge,
       );
     }
 
     if (character.id.isEven) {
       return const _CardPalette(
-        frameStart: Color(0xFF5ECFA5),
-        frameEnd: Color(0xFF39A77F),
-        frameBorder: Color(0xFF9CF1D1),
-        badge: Color(0xFF2FA37A),
+        frameStart: AppColors.characterEvenFrameStart,
+        frameEnd: AppColors.characterEvenFrameEnd,
+        frameBorder: AppColors.characterEvenFrameBorder,
+        badge: AppColors.characterEvenBadge,
       );
     }
 
     return const _CardPalette(
-      frameStart: Color(0xFFFFA21D),
-      frameEnd: Color(0xFFFF6A00),
-      frameBorder: Color(0xFFFFC25E),
-      badge: Color(0xFFE96909),
+      frameStart: AppColors.characterDefaultFrameStart,
+      frameEnd: AppColors.characterDefaultFrameEnd,
+      frameBorder: AppColors.characterDefaultFrameBorder,
+      badge: AppColors.characterDefaultBadge,
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:in_and_out_20_min_adventure/utils/app_colors.dart';
 import 'package:in_and_out_20_min_adventure/utils/app_styles.dart';
 
 class CharacterStatusBadge extends StatelessWidget {
@@ -13,15 +14,15 @@ class CharacterStatusBadge extends StatelessWidget {
 
     switch (status.toLowerCase()) {
       case 'alive':
-        bgColor = Colors.green;
+        bgColor = AppColors.green;
         label = 'ALIVE';
         break;
       case 'dead':
-        bgColor = Colors.red;
+        bgColor = AppColors.red;
         label = 'DEAD';
         break;
       default:
-        bgColor = Colors.grey;
+        bgColor = AppColors.grey;
         label = 'UNKNOWN';
     }
 

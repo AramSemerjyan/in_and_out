@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:in_and_out_20_min_adventure/utils/app_colors.dart';
 
 class AnimatedFavoriteIconButton extends StatefulWidget {
   final bool isFavorite;
@@ -81,7 +82,7 @@ class _AnimatedFavoriteIconButtonState extends State<AnimatedFavoriteIconButton>
           child: Icon(
             widget.isFavorite ? Icons.favorite : Icons.favorite_border,
             key: ValueKey(widget.isFavorite),
-            color: widget.isFavorite ? Colors.red : Colors.white,
+            color: widget.isFavorite ? AppColors.red : AppColors.white,
           ),
         ),
       ),
