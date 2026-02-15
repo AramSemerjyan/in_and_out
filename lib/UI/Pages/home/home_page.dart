@@ -5,14 +5,23 @@ import 'package:provider/provider.dart';
 
 import '../../../app/loading_state.dart';
 import '../../../models/character_model.dart';
+import '../../common/empty_data_view.dart';
+import '../../common/error_view.dart';
+import '../../common/loader_view.dart';
+import '../favorite/favorite_vm.dart';
 import 'home_page_vm.dart';
 import 'widgets/character_card.dart';
 import 'widgets/theme_switcher.dart';
 
 class HomePage extends StatefulWidget {
   static Widget build() {
-    return ChangeNotifierProvider<HomePageVM>(
-      create: (_) => getIt.get<HomePageVM>(),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider<HomePageVM>(
+          create: (_) => getIt.get<HomePageVM>(),
+        ),
+        ChangeNotifierProvider(create: (_) => getIt.get<FavoriteVM>())
+      ],
       child: HomePage(),
     );
   }
@@ -26,18 +35,6 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final ScrollController _scrollController = ScrollController();
   bool _isLoadingMore = false;
-
-  Widget _buildLoader() {
-    return const Center(child: CircularProgressIndicator());
-  }
-
-  Widget _buildError() {
-    return const Center(child: Text('An error occurred'));
-  }
-
-  Widget _buildEmpty() {
-    return const Center(child: Text('No data available'));
-  }
 
   @override
   void initState() {
@@ -78,7 +75,23 @@ class _HomePageState extends State<HomePage> {
         itemCount: characters.length,
         itemBuilder: (context, index) {
           final item = characters[index];
-          return CharacterCard(key: ValueKey(item.id), character: item);
+          return Consumer<FavoriteVM>(
+            builder: (context, favoriteVM, _) {
+              final isFavorite = favoriteVM.state.data?.favoriteCharacterIds.contains(item.id) ?? false;
+              return CharacterCard(
+                key: ValueKey(item.id),
+                character: item,
+                isFavorite: isFavorite,
+                onFavoriteToggle: () {
+                  if (isFavorite) {
+                    favoriteVM.removeFavoriteCharacterId(item.id);
+                  } else {
+                    favoriteVM.addFavoriteCharacterId(item.id);
+                  }
+                },
+              );
+            },
+          );
         },
       ),
     );
@@ -89,18 +102,17 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Home'),
-        actions: const [ThemeSwitcher()],
       ),
       body: Consumer<HomePageVM>(
         builder: (_, vm, _) {
           if (vm.state.loadingState == LoadingState.loading) {
-            return _buildLoader();
+            return const LoaderView();
           } else if (vm.state.loadingState == LoadingState.error) {
-            return _buildError();
+            return ErrorView(onRetry: () => context.read<HomePageVM>().refreshCharacters(),);
           } else if (vm.state.data != null) {
             return _buildContent(vm.state.data ?? []);
           } else {
-            return _buildEmpty();
+            return EmptyDataView(onRetry: () => context.read<HomePageVM>().refreshCharacters(),);
           }
         },
       ),

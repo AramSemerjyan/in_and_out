@@ -6,7 +6,8 @@ typedef DbRow = Map<String, Object?>;
 typedef DbRows = List<DbRow>;
 
 enum TableName {
-  character;
+  character,
+  favoriteCharacter;
 
   String get value => toString().split('.').last;
 
@@ -29,6 +30,12 @@ enum TableName {
             created TEXT
           )
         ''';
+      case TableName.favoriteCharacter:
+        return '''
+          CREATE TABLE favoriteCharacter (
+            id INTEGER PRIMARY KEY
+          )
+        ''';
     }
   }
 }
@@ -39,6 +46,11 @@ abstract class StorageServiceBase {
   Future<Database> init();
 
   Future<int> save(TableName table, DbRow values);
+  Future<int> delete(
+    TableName table, {
+    String? where,
+    List<Object?>? whereArgs,
+  });
   Future<void> batchSave(TableName table, List<DbRow> valuesList);
   Future<DbRows> get(
     TableName table, {
@@ -108,6 +120,16 @@ class StorageService implements StorageServiceBase {
       _serializeRow(values),
       conflictAlgorithm: ConflictAlgorithm.replace,
     );
+  }
+
+  @override
+  Future<int> delete(
+    TableName table, {
+    String? where,
+    List<Object?>? whereArgs,
+  }) async {
+    final db = await _db;
+    return db.delete(table.value, where: where, whereArgs: whereArgs);
   }
 
   @override

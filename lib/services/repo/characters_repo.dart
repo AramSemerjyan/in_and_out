@@ -5,6 +5,11 @@ import 'package:injectable/injectable.dart';
 abstract class CharactersRepo {
   Future<void> saveCharacters({required List<CharacterModel> characters});
   Future<List<CharacterModel>> getCharacters();
+
+  Future<void> saveFavoriteCharacterId(int id);
+  Future<void> removeFavoriteCharacterId(int id);
+  Future<Set<int>> getFavoriteCharacterIds();
+  Future<List<CharacterModel>> getFavoriteCharacters();
 }
 
 @Injectable(as: CharactersRepo)
@@ -24,6 +29,36 @@ class CharactersRepoImpl implements CharactersRepo {
   @override
   Future<List<CharacterModel>> getCharacters() async {
     final rows = await _storageServiceBase.get(TableName.character);
+    return rows.map((row) => CharacterModel.fromJson(row)).toList();
+  }
+
+  @override
+  Future<void> saveFavoriteCharacterId(int id) {
+    return _storageServiceBase.save(TableName.favoriteCharacter, {'id': id});
+  }
+
+  @override
+  Future<Set<int>> getFavoriteCharacterIds() async {
+    final rows = await _storageServiceBase.get(TableName.favoriteCharacter);
+    return rows.map((row) => row['id'] as int).toSet();
+  }
+
+  @override
+  Future<void> removeFavoriteCharacterId(int id) {
+    return _storageServiceBase.delete(
+      TableName.favoriteCharacter,
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
+
+  @override
+  Future<List<CharacterModel>> getFavoriteCharacters() async {
+    final rows = await _storageServiceBase.get(
+      TableName.character,
+      where: 'id IN (SELECT id FROM favoriteCharacter)',
+    );
+
     return rows.map((row) => CharacterModel.fromJson(row)).toList();
   }
 }

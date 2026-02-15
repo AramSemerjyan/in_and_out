@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../home/home_page.dart';
 import 'favorite/favorite_page.dart';
+import 'home/home_page.dart';
 import 'settings/settings_page.dart';
 
 class AppNavBar extends StatefulWidget {
@@ -14,7 +14,7 @@ class AppNavBar extends StatefulWidget {
 class _AppNavBarState extends State<AppNavBar> {
   int _selectedIndex = 1;
   static final List<Widget> _pages = <Widget>[
-    FavoritePage(),
+    FavoritePage.build(),
     HomePage.build(),
     SettingsPage(),
   ];

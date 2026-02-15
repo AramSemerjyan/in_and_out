@@ -6,11 +6,17 @@ import 'char_card_image_clipper.dart';
 
 class CharacterCard extends StatelessWidget {
   final CharacterModel character;
+  final bool isFavorite;
+  final VoidCallback? onFavoriteToggle;
 
   late final palette = _CardPalette.fromCharacter(character);
 
-  CharacterCard({super.key, required this.character});
-
+  CharacterCard({
+    super.key,
+    required this.character,
+    this.isFavorite = false,
+    this.onFavoriteToggle,
+  });
   String _teamLabel(CharacterModel character) {
     final type = character.type.trim();
     final species = character.species.trim();
@@ -186,6 +192,13 @@ class CharacterCard extends StatelessWidget {
                     ),
                   ),
                   CharacterStatusBadge(status: character.status),
+                  IconButton(
+                    onPressed: onFavoriteToggle,
+                    icon: Icon(
+                      isFavorite ? Icons.favorite : Icons.favorite_border,
+                      color: isFavorite ? Colors.red : Colors.white,
+                    ),
+                  ),
                 ],
               ),
               Expanded(child: _buildPictureStack()),
