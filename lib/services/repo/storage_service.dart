@@ -2,6 +2,8 @@ import 'package:injectable/injectable.dart';
 import 'package:sqflite/sqflite.dart';
 import 'dart:convert';
 
+import '../../utils/app_logger.dart';
+
 typedef DbRow = Map<String, Object?>;
 typedef DbRows = List<DbRow>;
 
@@ -68,24 +70,29 @@ class StorageService implements StorageServiceBase {
 
   @override
   Future<Database> init() async {
-    if (_database != null) {
+    try {
+      if (_database != null) {
+        return _database!;
+      }
+
+      final dbDirectory = await getDatabasesPath();
+      final dbPath = '$dbDirectory/rick_and_morty.db';
+
+      _database = await openDatabase(
+        dbPath,
+        version: 1,
+        onCreate: (db, version) async {
+          for (final table in TableName.values) {
+            await db.execute(table.createTableSql);
+          }
+        },
+      );
+
       return _database!;
+    } catch (e) {
+      AppLogger.error(e, title: 'StorageService: init');
+      rethrow;
     }
-
-    final dbDirectory = await getDatabasesPath();
-    final dbPath = '$dbDirectory/rick_and_morty.db';
-
-    _database = await openDatabase(
-      dbPath,
-      version: 1,
-      onCreate: (db, version) async {
-        for (final table in TableName.values) {
-          await db.execute(table.createTableSql);
-        }
-      },
-    );
-
-    return _database!;
   }
 
   Future<Database> get _db async {
@@ -100,26 +107,36 @@ class StorageService implements StorageServiceBase {
 
   @override
   Future<void> batchSave(TableName table, List<DbRow> valuesList) async {
-    final db = await _db;
-    final batch = db.batch();
-    for (final values in valuesList) {
-      batch.insert(
-        table.value,
-        _serializeRow(values),
-        conflictAlgorithm: ConflictAlgorithm.replace,
-      );
+    try {
+      final db = await _db;
+      final batch = db.batch();
+      for (final values in valuesList) {
+        batch.insert(
+          table.value,
+          _serializeRow(values),
+          conflictAlgorithm: ConflictAlgorithm.replace,
+        );
+      }
+      await batch.commit(noResult: true);
+    } catch (e) {
+      AppLogger.error(e, title: 'StorageService: batchSave');
+      rethrow;
     }
-    await batch.commit(noResult: true);
   }
 
   @override
   Future<int> save(TableName table, DbRow values) async {
-    final db = await _db;
-    return db.insert(
-      table.value,
-      _serializeRow(values),
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
+    try {
+      final db = await _db;
+      return db.insert(
+        table.value,
+        _serializeRow(values),
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+    } catch (e) {
+      AppLogger.error(e, title: 'StorageService: save');
+      rethrow;
+    }
   }
 
   @override
@@ -128,8 +145,13 @@ class StorageService implements StorageServiceBase {
     String? where,
     List<Object?>? whereArgs,
   }) async {
-    final db = await _db;
-    return db.delete(table.value, where: where, whereArgs: whereArgs);
+    try {
+      final db = await _db;
+      return db.delete(table.value, where: where, whereArgs: whereArgs);
+    } catch (e) {
+      AppLogger.error(e, title: 'StorageService: delete');
+      rethrow;
+    }
   }
 
   @override
@@ -138,15 +160,20 @@ class StorageService implements StorageServiceBase {
     String? where,
     List<Object?>? whereArgs,
   }) async {
-    final db = await _db;
-    final results = await db.query(
-      table.value,
-      where: where,
-      whereArgs: whereArgs,
-    );
-    return results
-        .map((row) => _deserializeRow(Map<String, Object?>.from(row)))
-        .toList(growable: false);
+    try {
+      final db = await _db;
+      final results = await db.query(
+        table.value,
+        where: where,
+        whereArgs: whereArgs,
+      );
+      return results
+          .map((row) => _deserializeRow(Map<String, Object?>.from(row)))
+          .toList(growable: false);
+    } catch (e) {
+      AppLogger.error(e, title: 'StorageService: get');
+      rethrow;
+    }
   }
 
   Map<String, Object?> _serializeRow(Map<String, Object?> row) {
