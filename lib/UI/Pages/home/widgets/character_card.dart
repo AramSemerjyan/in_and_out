@@ -3,6 +3,7 @@ import 'package:in_and_out_20_min_adventure/UI/Pages/home/widgets/character_stat
 
 import '../../../../models/character_model.dart';
 import 'char_card_image_clipper.dart';
+import 'fav_icon_button.dart';
 
 class CharacterCard extends StatelessWidget {
   final CharacterModel character;
@@ -179,12 +180,9 @@ class CharacterCard extends StatelessWidget {
                     ),
                   ),
                   CharacterStatusBadge(status: character.status),
-                  IconButton(
+                  AnimatedFavoriteIconButton(
+                    isFavorite: isFavorite,
                     onPressed: onFavoriteToggle,
-                    icon: Icon(
-                      isFavorite ? Icons.favorite : Icons.favorite_border,
-                      color: isFavorite ? Colors.red : Colors.white,
-                    ),
                   ),
                 ],
               ),
@@ -226,17 +224,13 @@ class _CardPalette {
     required this.frameStart,
     required this.frameEnd,
     required this.frameBorder,
-    required this.stripeTint,
     required this.badge,
-    required this.shadow,
   });
 
   final Color frameStart;
   final Color frameEnd;
   final Color frameBorder;
-  final Color stripeTint;
   final Color badge;
-  final Color shadow;
 
   factory _CardPalette.fromCharacter(CharacterModel character) {
     final status = character.status.toLowerCase();
@@ -246,9 +240,7 @@ class _CardPalette {
         frameStart: Color(0xFFFF6A6E),
         frameEnd: Color(0xFFFF3F43),
         frameBorder: Color(0xFFFF9699),
-        stripeTint: Color(0x33FFFFFF),
         badge: Color(0xFFE93A40),
-        shadow: Color(0xFF9F1A22),
       );
     }
 
@@ -257,9 +249,7 @@ class _CardPalette {
         frameStart: Color(0xFF3A65D8),
         frameEnd: Color(0xFF2748B8),
         frameBorder: Color(0xFF7FA1FF),
-        stripeTint: Color(0x29FFFFFF),
         badge: Color(0xFF2E4DBD),
-        shadow: Color(0xFF1B2D77),
       );
     }
 
@@ -268,9 +258,7 @@ class _CardPalette {
         frameStart: Color(0xFF5ECFA5),
         frameEnd: Color(0xFF39A77F),
         frameBorder: Color(0xFF9CF1D1),
-        stripeTint: Color(0x2EFFFFFF),
         badge: Color(0xFF2FA37A),
-        shadow: Color(0xFF1A6A4E),
       );
     }
 
@@ -278,9 +266,7 @@ class _CardPalette {
       frameStart: Color(0xFFFFA21D),
       frameEnd: Color(0xFFFF6A00),
       frameBorder: Color(0xFFFFC25E),
-      stripeTint: Color(0x24FFFFFF),
       badge: Color(0xFFE96909),
-      shadow: Color(0xFF9A3D06),
     );
   }
 }
