@@ -1,0 +1,41 @@
+{
+  "@@locale": "en",
+  "appTitle": "In And Out: 20 Min Adventure",
+  "navFavorite": "Favorite",
+  "navHome": "Home",
+  "navSettings": "Settings",
+  "homeTitle": "Home",
+  "favoritesTitle": "Favorites",
+  "settingsTitle": "Settings",
+  "themeLabel": "Theme",
+  "languageLabel": "Language",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystem": "System",
+  "languageEnglish": "English",
+  "languageRussian": "Russian",
+  "sortByTooltip": "Sort by",
+  "sortByName": "Sort by name",
+  "sortByStatus": "Sort by status",
+  "sortAscending": "Ascending",
+  "sortDescending": "Descending",
+  "errorFetchData": "An error occurred while fetching data. Please try again.",
+  "retry": "Retry",
+  "noDataAvailable": "No data available",
+  "originLabel": "Origin: {origin}",
+  "@originLabel": {
+    "placeholders": {
+      "origin": {}
+    }
+  },
+  "locationLabel": "Location: {location}",
+  "@locationLabel": {
+    "placeholders": {
+      "location": {}
+    }
+  },
+  "statusAlive": "ALIVE",
+  "statusDead": "DEAD",
+  "statusUnknown": "UNKNOWN",
+  "nameUnknown": "UNKNOWN"
+}

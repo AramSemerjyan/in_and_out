@@ -1,6 +1,1 @@
-enum LoadingState {
-  idle,
-  loading,
-  succeed,
-  error,
-}
+enum LoadingState { idle, loading, succeed, error }

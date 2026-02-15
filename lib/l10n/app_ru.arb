@@ -1,0 +1,41 @@
+{
+  "@@locale": "ru",
+  "appTitle": "Туда-обратно: Приключение на 20 минут",
+  "navFavorite": "Избранное",
+  "navHome": "Главная",
+  "navSettings": "Настройки",
+  "homeTitle": "Главная",
+  "favoritesTitle": "Избранное",
+  "settingsTitle": "Настройки",
+  "themeLabel": "Тема",
+  "languageLabel": "Язык",
+  "themeLight": "Светлая",
+  "themeDark": "Тёмная",
+  "themeSystem": "Системная",
+  "languageEnglish": "Английский",
+  "languageRussian": "Русский",
+  "sortByTooltip": "Сортировка",
+  "sortByName": "Сортировать по имени",
+  "sortByStatus": "Сортировать по статусу",
+  "sortAscending": "По возрастанию",
+  "sortDescending": "По убыванию",
+  "errorFetchData": "Произошла ошибка при загрузке данных. Попробуйте снова.",
+  "retry": "Повторить",
+  "noDataAvailable": "Нет данных",
+  "originLabel": "Происхождение: {origin}",
+  "@originLabel": {
+    "placeholders": {
+      "origin": {}
+    }
+  },
+  "locationLabel": "Локация: {location}",
+  "@locationLabel": {
+    "placeholders": {
+      "location": {}
+    }
+  },
+  "statusAlive": "ЖИВ",
+  "statusDead": "МЁРТВ",
+  "statusUnknown": "НЕИЗВЕСТНО",
+  "nameUnknown": "НЕИЗВЕСТНО"
+}

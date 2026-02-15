@@ -2,12 +2,7 @@ import 'dart:developer';
 
 import 'package:flutter/foundation.dart';
 
-enum _LogType {
-  debug,
-  success,
-  warning,
-  error,
-}
+enum _LogType { debug, success, warning, error }
 
 extension _LogTypeExt on _LogType {
   String get title {
@@ -50,17 +45,13 @@ class AppLogger {
   static void error(
     Object? object, {
     String? title,
-    String? type,
+    StackTrace? stackTrace,
     Map<String, Object?>? parameters,
   }) {
     _print(object, _LogType.error, title ?? 'ERROR');
   }
 
-  static void _print(
-    Object? object,
-    _LogType type,
-    String? title,
-  ) {
+  static void _print(Object? object, _LogType type, String? title) {
     if (kDebugMode) {
       String separator = '=================';
 

@@ -3,7 +3,6 @@ import 'package:in_and_out_20_min_adventure/utils/app_logger.dart';
 import 'package:injectable/injectable.dart';
 
 import '../../Constants/app_configuration.dart';
-import 'api_exception.dart';
 
 abstract class ApiServiceBase {
   Future<Response<T>> get<T>(
@@ -20,21 +19,29 @@ class ApiService implements ApiServiceBase {
   ApiService() : _dio = _createDio();
 
   final Dio _dio;
-
   static Dio _createDio() {
     return Dio(
-      BaseOptions(
-        baseUrl: AppConfiguration.baseUrl,
-        connectTimeout: const Duration(seconds: 30),
-        sendTimeout: const Duration(seconds: 30),
-        receiveTimeout: const Duration(seconds: 30),
-        responseType: ResponseType.json,
-        headers: <String, dynamic>{
-          Headers.contentTypeHeader: Headers.jsonContentType,
-          Headers.acceptHeader: Headers.jsonContentType,
-        },
-      ),
-    );
+        BaseOptions(
+          baseUrl: AppConfiguration.baseUrl,
+          connectTimeout: const Duration(seconds: 30),
+          sendTimeout: const Duration(seconds: 30),
+          receiveTimeout: const Duration(seconds: 30),
+          responseType: ResponseType.json,
+          headers: <String, dynamic>{
+            Headers.contentTypeHeader: Headers.jsonContentType,
+            Headers.acceptHeader: Headers.jsonContentType,
+          },
+        ),
+      )
+      ..interceptors.add(
+        LogInterceptor(
+          request: true,
+          requestBody: true,
+          responseBody: false,
+          responseHeader: false,
+          requestHeader: false,
+        ),
+      );
   }
 
   @override
@@ -66,11 +73,7 @@ class ApiService implements ApiServiceBase {
       );
       return await request();
     } catch (error) {
-      AppLogger.error(
-        'API request error: $error',
-        title: 'API Error',
-        parameters: <String, Object?>{'error': error.toString()},
-      );
+      AppLogger.error(error, title: 'APIService: _runRequest');
       rethrow;
     }
   }
