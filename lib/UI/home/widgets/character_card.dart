@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:in_and_out_20_min_adventure/UI/home/widgets/character_status_badge.dart';
+import 'package:in_and_out_20_min_adventure/UI/Pages/home/widgets/character_status_badge.dart';
 
-import '../../../models/character_model.dart';
-import 'char_card_image_clipper.dart';
+import '../../../../models/character_model.dart';
+import '../../Pages/home/widgets/char_card_image_clipper.dart';
 
 class CharacterCard extends StatelessWidget {
   final CharacterModel character;

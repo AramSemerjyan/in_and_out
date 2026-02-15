@@ -20,7 +20,8 @@ import 'package:in_and_out_20_min_adventure/services/repo/characters_repo.dart'
     as _i152;
 import 'package:in_and_out_20_min_adventure/services/storage/storage_service.dart'
     as _i529;
-import 'package:in_and_out_20_min_adventure/UI/home/home_page_vm.dart' as _i510;
+import 'package:in_and_out_20_min_adventure/UI/Pages/home/home_page_vm.dart'
+    as _i335;
 import 'package:injectable/injectable.dart' as _i526;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -44,8 +45,8 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i152.CharactersRepo>(),
       ),
     );
-    gh.factory<_i510.HomePageVM>(
-      () => _i510.HomePageVMImpl(gh<_i664.CharactersService>()),
+    gh.factory<_i335.HomePageVM>(
+      () => _i335.HomePageVMImpl(gh<_i664.CharactersService>()),
     );
     return this;
   }

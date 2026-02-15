@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:in_and_out_20_min_adventure/UI/Pages/app_nav_bar.dart';
 
 import 'package:provider/provider.dart';
-import '../UI/home/home_page.dart';
 import 'theme_notifier.dart';
 
-class App extends StatelessWidget {
+class App extends StatefulWidget {
   const App({super.key});
 
+  @override
+  State<App> createState() => _AppState();
+}
+
+class _AppState extends State<App> {
   @override
   Widget build(BuildContext context) {
     final themeNotifier = Provider.of<ThemeNotifier>(context);
@@ -16,6 +21,8 @@ class App extends StatelessWidget {
       themeMode: themeNotifier.themeMode,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
+        highlightColor: Colors.transparent,
+        splashColor: Colors.transparent,
         useMaterial3: true,
       ),
       darkTheme: ThemeData(
@@ -24,44 +31,10 @@ class App extends StatelessWidget {
           brightness: Brightness.dark,
         ),
         useMaterial3: true,
+        highlightColor: Colors.transparent,
+        splashColor: Colors.transparent,
       ),
-      initialRoute: AppRoutes.home,
-      onGenerateRoute: _onGenerateRoute,
-      onUnknownRoute: (settings) => MaterialPageRoute<void>(
-        builder: (_) => _UnknownRoutePage(routeName: settings.name),
-      ),
-    );
-  }
-
-  Route<dynamic> _onGenerateRoute(RouteSettings settings) {
-    switch (settings.name) {
-      case AppRoutes.home:
-        return MaterialPageRoute<void>(
-          settings: settings,
-          builder: (_) => HomePage.build(),
-        );
-      default:
-        return MaterialPageRoute<void>(
-          settings: settings,
-          builder: (_) => _UnknownRoutePage(routeName: settings.name),
-        );
-    }
-  }
-}
-
-abstract final class AppRoutes {
-  static const String home = '/';
-}
-
-class _UnknownRoutePage extends StatelessWidget {
-  const _UnknownRoutePage({this.routeName});
-
-  final String? routeName;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(child: Text('Page not found: ${routeName ?? 'unknown'}')),
+      home: AppNavBar(),
     );
   }
 }

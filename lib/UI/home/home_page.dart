@@ -3,11 +3,10 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:in_and_out_20_min_adventure/DI/di.dart';
 import 'package:provider/provider.dart';
 
-import '../../app/loading_state.dart';
-import '../../models/character_model.dart';
-import 'home_page_vm.dart';
+import '../../../app/loading_state.dart';
+import '../../../models/character_model.dart';
+import '../Pages/home/home_page_vm.dart';
 import 'widgets/character_card.dart';
-import 'widgets/theme_switcher.dart';
 
 class HomePage extends StatefulWidget {
   static Widget build() {
@@ -89,7 +88,6 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Home'),
-        actions: const [ThemeSwitcher()],
       ),
       body: Consumer<HomePageVM>(
         builder: (_, vm, _) {
