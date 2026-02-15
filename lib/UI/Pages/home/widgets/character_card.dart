@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:in_and_out_20_min_adventure/UI/Pages/home/widgets/character_status_badge.dart';
+import 'package:in_and_out_20_min_adventure/utils/app_styles.dart';
 
 import '../../../../models/character_model.dart';
 import 'char_card_image_clipper.dart';
@@ -25,17 +26,6 @@ class CharacterCard extends StatelessWidget {
       return 'UNKNOWN';
     }
     return label.toUpperCase();
-  }
-
-  int _buildIdLabel(CharacterModel character) {
-    if (character.id <= 99) {
-      return character.id;
-    }
-    final compact = character.id % 100;
-    if (compact == 0) {
-      return 100;
-    }
-    return compact;
   }
 
   Widget _buildAvatar() {
@@ -80,14 +70,8 @@ class CharacterCard extends StatelessWidget {
                 ),
               ),
               child: Text(
-                _buildIdLabel(character).toString(),
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w900,
-                  fontStyle: FontStyle.italic,
-                  fontSize: 22,
-                  height: 1,
-                ),
+                character.id.toString(),
+                style: AppStyles.characterCardId,
               ),
             ),
           ),
@@ -109,13 +93,7 @@ class CharacterCard extends StatelessWidget {
                   character.species.toUpperCase(),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w900,
-                    fontStyle: FontStyle.italic,
-                    letterSpacing: 0.55,
-                    fontSize: 17,
-                  ),
+                  style: AppStyles.characterCardMetaWide,
                 ),
               ),
             ),
@@ -127,19 +105,22 @@ class CharacterCard extends StatelessWidget {
                   character.gender.toUpperCase(),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w900,
-                    fontStyle: FontStyle.italic,
-                    letterSpacing: 0.48,
-                    fontSize: 17,
-                  ),
+                  style: AppStyles.characterCardMetaStrong,
                 ),
               ),
             ),
           ],
         );
       },
+    );
+  }
+
+  Widget _buildInfoText(String text) {
+    return Text(
+      text,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: AppStyles.characterCardLocation,
     );
   }
 
@@ -170,13 +151,7 @@ class CharacterCard extends StatelessWidget {
                       _buildNameLabel(character),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w900,
-                        fontStyle: FontStyle.italic,
-                        letterSpacing: 0.48,
-                        fontSize: 17,
-                      ),
+                      style: AppStyles.characterCardMetaStrong,
                     ),
                   ),
                   CharacterStatusBadge(status: character.status),
@@ -187,30 +162,8 @@ class CharacterCard extends StatelessWidget {
                 ],
               ),
               Expanded(child: _buildPictureStack()),
-              Text(
-                'Origin: ${character.origin.name}',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w900,
-                  fontStyle: FontStyle.italic,
-                  letterSpacing: 0.55,
-                  fontSize: 15,
-                ),
-              ),
-              Text(
-                'Location: ${character.location.name}',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w900,
-                  fontStyle: FontStyle.italic,
-                  letterSpacing: 0.55,
-                  fontSize: 15,
-                ),
-              ),
+              _buildInfoText('Origin: ${character.origin.name}'),
+              _buildInfoText('Location: ${character.location.name}'),
             ],
           ),
         ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../app/theme_notifier.dart';
 import 'package:provider/provider.dart';
+import '../../../utils/app_styles.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -15,10 +16,7 @@ class SettingsPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Theme',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
+            const Text('Theme', style: AppStyles.settingsSectionTitle),
             const SizedBox(height: 12),
             RadioGroup<ThemeMode>(
               groupValue: themeNotifier.themeMode,

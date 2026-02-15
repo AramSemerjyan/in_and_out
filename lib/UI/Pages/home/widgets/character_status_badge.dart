@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:in_and_out_20_min_adventure/utils/app_styles.dart';
 
 class CharacterStatusBadge extends StatelessWidget {
   final String status;
@@ -8,7 +9,6 @@ class CharacterStatusBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Color bgColor;
-    Color textColor = Colors.white;
     String label;
 
     switch (status.toLowerCase()) {
@@ -31,15 +31,7 @@ class CharacterStatusBadge extends StatelessWidget {
         color: bgColor,
         borderRadius: BorderRadius.circular(12),
       ),
-      child: Text(
-        label,
-        style: TextStyle(
-          color: textColor,
-          fontWeight: FontWeight.bold,
-          fontSize: 12,
-          letterSpacing: 1.1,
-        ),
-      ),
+      child: Text(label, style: AppStyles.characterStatusBadge),
     );
   }
 }
